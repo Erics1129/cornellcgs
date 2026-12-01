@@ -10,7 +10,8 @@ const film = join(dist, 'film')
 if (!existsSync(film)) { console.log('film-bust: no dist/film'); process.exit(0) }
 const walk = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = join(d, e.name); if (e.isDirectory()) walk(f, out); else if (/\.(js|mjs)$/.test(e.name)) out.push(f) } return out }
 const files = walk(film).sort()
-const h = createHash('sha1'); for (const f of files) h.update(f).update(readFileSync(f))
+const walkCss = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = join(d, e.name); if (e.isDirectory()) walkCss(f, out); else if (e.name.endsWith('.css')) out.push(f) } return out }
+const h = createHash('sha1'); for (const f of [...files, ...walkCss(film).sort()]) h.update(f).update(readFileSync(f))   // (stylesheets count in the version too)
 const V = h.digest('hex').slice(0, 10)
 const extra = {}
 for (const f of files) { const u = '/' + relative(dist, f).split('\\').join('/'); extra[u] = u + '?v=' + V }
@@ -27,6 +28,7 @@ for (const p of pages) {
   Object.assign(map.imports, extra)
   s = s.replace(m[0], '<script>window.__filmV=' + JSON.stringify(V) + '</script><script type="importmap">' + JSON.stringify(map) + '</script>')
   s = s.replace(/(<link rel="modulepreload"[^>]*href="\/film\/[^"?]+\.js)"/g, '$1?v=' + V + '"')
+  s = s.replace(/(<link[^>]*rel="stylesheet"[^>]*href="\/film\/[^"?]+\.css)"/g, '$1?v=' + V + '"').replace(/(<link[^>]*href="\/film\/[^"?]+\.css)"([^>]*rel="stylesheet")/g, '$1?v=' + V + '"$2')
   writeFileSync(p, s); n++
 }
 console.log('film-bust: version ' + V + ', ' + files.length + ' modules, ' + n + ' pages')
