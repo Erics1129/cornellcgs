@@ -1,5 +1,5 @@
-import*as a from"three";import{GLSL_COMMON as g,GLSL_FRAG as F}from"../../kit/actors/core.js";const i=(()=>{const m=[.94,-.34],v=Math.hypot(m[0],m[1]);return[m[0]/v,m[1]/v]})(),U=`
-uniform float uTime; uniform vec3 uRoot; uniform vec2 uCur; uniform float uLen; uniform float uAppear;
+import*as i from"three";import{GLSL_COMMON as w,GLSL_FRAG as N}from"../../kit/actors/core.js";const a=(()=>{const m=[.94,-.34],v=Math.hypot(m[0],m[1]);return[m[0]/v,m[1]/v]})(),T=`
+uniform float uTime; uniform vec3 uRoot; uniform vec2 uCur; uniform float uLen; uniform float uAppear; uniform float uFront;
 // the stipe's centre at arc length s (m from its root): it rises, leans a little downstream, and sways on the
 // forest's slow travelling wave (the same 9 s period), more toward the top
 vec3 stipeAt(float s) {
@@ -12,7 +12,7 @@ vec3 stipeAt(float s) {
   p.xz += vec2(-uCur.y, uCur.x) * 0.09 * sin(s * 0.75 + 0.6) + uCur * 0.05 * sin(s * 1.3 + 2.0);
   return p;
 }
-`;function J(m,v={}){const w=new a.Vector3(...v.root),f=v.length||9,G=v.from??4.5,I=v.to??f,d=[];{let e=G,t=7;const o=()=>(t=t*16807%2147483647,(t-1)/2147483646);for(;e<I&&d.length<40;)d.push({s:e,side:d.length%2?1:-1,len:.42+.26*o(),w:.07+.03*o(),tw:o(),r:.014+.005*o()}),e+=.2+.09*o()}const p=d.length,b={...m.light,uAppear:{value:1},uTime:{value:0},uRoot:{value:w},uCur:{value:new a.Vector2(...i)},uLen:{value:f}},B=90,y=8,W=[],E=[];for(let e=0;e<=B;e++)for(let t=0;t<=y;t++)W.push(e/B*f,t/y*Math.PI*2,0),E.push(e/B);const k=[];for(let e=0;e<B;e++)for(let t=0;t<y;t++){const o=e*(y+1)+t,r=o+y+1;k.push(o,r,o+1,o+1,r,r+1)}const h=new a.BufferGeometry;h.setAttribute("position",new a.Float32BufferAttribute(W,3)),h.setIndex(k),h.boundingSphere=new a.Sphere(w.clone().add(new a.Vector3(0,f/2,0)),f);const O=`${g}${U}
+`;function Q(m,v={}){const b=new i.Vector3(...v.root),f=v.length||9,I=v.from??4.5,E=v.to??f,d=[];{let e=I,t=7;const o=()=>(t=t*16807%2147483647,(t-1)/2147483646);for(;e<E&&d.length<40;)d.push({s:e,side:d.length%2?1:-1,len:.42+.26*o(),w:.07+.03*o(),tw:o(),r:.014+.005*o()}),e+=.2+.09*o()}const h=d.length,g={...m.light,uAppear:{value:1},uFront:{value:0},uTime:{value:0},uRoot:{value:b},uCur:{value:new i.Vector2(...a)},uLen:{value:f}},S=90,y=8,M=[],O=[];for(let e=0;e<=S;e++)for(let t=0;t<=y;t++)M.push(e/S*f,t/y*Math.PI*2,0),O.push(e/S);const k=[];for(let e=0;e<S;e++)for(let t=0;t<y;t++){const o=e*(y+1)+t,r=o+y+1;k.push(o,r,o+1,o+1,r,r+1)}const p=new i.BufferGeometry;p.setAttribute("position",new i.Float32BufferAttribute(M,3)),p.setIndex(k),p.boundingSphere=new i.Sphere(b.clone().add(new i.Vector3(0,f/2,0)),f);const R=`${w}${T}
   varying vec3 vW; varying vec3 vN; varying float vS;
   void main() {
     float s = position.x, a = position.y;
@@ -23,7 +23,9 @@ vec3 stipeAt(float s) {
     vec3 p = c + vN * r;
     vW = p; vS = s;
     gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
-  }`,R=`${g}${F}
+    // over a film (uFront): nearer than the film's depth (its own order kept), so the film's near column never cuts it
+    if (uFront > 0.5) gl_Position.z = (-1.0 + (gl_Position.z / gl_Position.w + 1.0) * 0.25) * gl_Position.w;
+  }`,j=`${w}${N}
   varying vec3 vW; varying vec3 vN; varying float vS;
   void main() {
     vec3 V = normalize(cameraPosition - vW), N = normalize(vN);
@@ -34,7 +36,7 @@ vec3 stipeAt(float s) {
     col += uKeyTint * 0.05 * pow(clamp(dot(N, normalize(uKeyDir + V)), 0.0, 1.0), 24.0);
     col = haze(shoulder(col), length(cameraPosition - vW));
     gl_FragColor = linearToOutputTexel(vec4(col, 1.0));
-  }`,V=new a.ShaderMaterial({vertexShader:O,fragmentShader:R,uniforms:b}),P=new a.Mesh(h,V);P.frustumCulled=!1;const z=new a.SphereGeometry(1,18,12),c=new a.InstancedBufferGeometry;c.index=z.index,c.setAttribute("position",z.getAttribute("position")),c.setAttribute("normal",z.getAttribute("normal"));const x=new a.InstancedBufferAttribute(new Float32Array(p*4),4);x.setUsage(a.DynamicDrawUsage),c.setAttribute("aF",x),c.instanceCount=p,c.boundingSphere=h.boundingSphere;const j=`${g}${U}
+  }`,U=new i.ShaderMaterial({vertexShader:R,fragmentShader:j,uniforms:g}),W=new i.Mesh(p,U);W.frustumCulled=!1;const B=new i.SphereGeometry(1,18,12),c=new i.InstancedBufferGeometry;c.index=B.index,c.setAttribute("position",B.getAttribute("position")),c.setAttribute("normal",B.getAttribute("normal"));const x=new i.InstancedBufferAttribute(new Float32Array(h*4),4);x.setUsage(i.DynamicDrawUsage),c.setAttribute("aF",x),c.instanceCount=h,c.boundingSphere=p.boundingSphere;const Y=`${w}${T}
   attribute vec4 aF; varying vec3 vW; varying vec3 vN; varying float vK;
   void main() {
     float s = aF.x, side = aF.y, r = aF.z * aF.w;
@@ -46,7 +48,9 @@ vec3 stipeAt(float s) {
     vec3 p = position * vec3(r, r * 1.25, r);
     vW = o + p; vN = n; vK = aF.w;
     gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0);
-  }`,Y=`${g}${F}
+    // over a film (uFront): nearer than the film's depth (its own order kept), so the film's near column never cuts it
+    if (uFront > 0.5) gl_Position.z = (-1.0 + (gl_Position.z / gl_Position.w + 1.0) * 0.25) * gl_Position.w;
+  }`,Z=`${w}${N}
   varying vec3 vW; varying vec3 vN; varying float vK;
   void main() {
     vec3 V = normalize(cameraPosition - vW), N = normalize(vN);
@@ -60,7 +64,7 @@ vec3 stipeAt(float s) {
     col += uKeyTint * pow(clamp(dot(N, H), 0.0, 1.0), 60.0) * 0.9;
     col = haze(shoulder(col), length(cameraPosition - vW));
     gl_FragColor = linearToOutputTexel(vec4(col, 1.0));
-  }`,_=new a.ShaderMaterial({vertexShader:j,fragmentShader:Y,uniforms:b}),D=new a.Mesh(c,_);D.frustumCulled=!1;const C=16,K=[];for(let e=0;e<=C;e++)for(const t of[-1,1])K.push(e/C,t,0);const L=[];for(let e=0;e<C;e++){const t=e*2;L.push(t,t+2,t+1,t+1,t+2,t+3)}const A=new a.BufferGeometry;A.setAttribute("position",new a.Float32BufferAttribute(K,3)),A.setIndex(L);const l=new a.InstancedBufferGeometry;l.index=A.index,l.setAttribute("position",A.getAttribute("position"));const N=new a.InstancedBufferAttribute(new Float32Array(p*4),4),S=new a.InstancedBufferAttribute(new Float32Array(p*4),4);N.setUsage(a.DynamicDrawUsage),S.setUsage(a.DynamicDrawUsage),l.setAttribute("aB",N),l.setAttribute("aB2",S),l.instanceCount=p,l.boundingSphere=h.boundingSphere;const Z=`${g}${U}
+  }`,V=new i.ShaderMaterial({vertexShader:Y,fragmentShader:Z,uniforms:g}),D=new i.Mesh(c,V);D.frustumCulled=!1;const F=16,K=[];for(let e=0;e<=F;e++)for(const t of[-1,1])K.push(e/F,t,0);const L=[];for(let e=0;e<F;e++){const t=e*2;L.push(t,t+2,t+1,t+1,t+2,t+3)}const A=new i.BufferGeometry;A.setAttribute("position",new i.Float32BufferAttribute(K,3)),A.setIndex(L);const u=new i.InstancedBufferGeometry;u.index=A.index,u.setAttribute("position",A.getAttribute("position"));const P=new i.InstancedBufferAttribute(new Float32Array(h*4),4),z=new i.InstancedBufferAttribute(new Float32Array(h*4),4);P.setUsage(i.DynamicDrawUsage),z.setUsage(i.DynamicDrawUsage),u.setAttribute("aB",P),u.setAttribute("aB2",z),u.instanceCount=h,u.boundingSphere=p.boundingSphere;const H=`${w}${T}
   attribute vec4 aB; attribute vec4 aB2; varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying float vSeed;
   void main() {
     float s = aB.x, side = aB.y, len = aB.z * aB2.z, w = aB.w * min(1.0, aB2.z * 1.2);
@@ -83,7 +87,9 @@ vec3 stipeAt(float s) {
     vec3 p = along + wd * (v * hw) + nn * ruf;
     vW = p; vN = nn; vUv = vec2(u, v); vSeed = aB2.y;
     gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
-  }`,H=`${g}${F}
+    // over a film (uFront): nearer than the film's depth (its own order kept), so the film's near column never cuts it
+    if (uFront > 0.5) gl_Position.z = (-1.0 + (gl_Position.z / gl_Position.w + 1.0) * 0.25) * gl_Position.w;
+  }`,X=`${w}${N}
   varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying float vSeed;
   void main() {
     vec3 V = normalize(cameraPosition - vW), N = normalize(vN);
@@ -102,4 +108,4 @@ vec3 stipeAt(float s) {
     col += vec3(0.9, 0.6, 0.2) * uKeyTint * back * smoothstep(0.7, 1.0, abs(vUv.y)) * 0.25;
     col = haze(shoulder(col), length(cameraPosition - vW));
     gl_FragColor = linearToOutputTexel(vec4(col, 1.0));
-  }`,T=new a.ShaderMaterial({vertexShader:Z,fragmentShader:H,uniforms:b,side:a.DoubleSide});T.extensions={derivatives:!0};const $=new a.Mesh(l,T);$.frustumCulled=!1;const M=new a.Group;M.add(P,D,$),d.forEach((e,t)=>{x.setXYZW(t,e.s,e.side,e.r,1),N.setXYZW(t,e.s,e.side,e.len,e.w),S.setXYZW(t,(e.tw-.5)*2,e.tw,1,0)});const X=(e,t)=>{const o=e/f,r=Math.sin(t*.7-e*.21+.9)*.16*o*o+Math.sin(t*.37+e*.13)*.07*o,s=[w.x,w.y+e,w.z];s[0]+=i[0]*(.22*o*o+r),s[2]+=i[1]*(.22*o*o+r);const n=.05*Math.sin(e*.6+t*.31)*o+.09*Math.sin(e*.75+.6);s[0]+=-i[1]*n,s[2]+=i[0]*n;const u=.05*Math.sin(e*1.3+2);return s[0]+=i[0]*u,s[2]+=i[1]*u,s};return{object:M,count:p,floats:d,set({t:e=0,formed:t=null,blades:o=1,visible:r=!0,appear:s=1}={}){M.visible=r&&s>.001,b.uTime.value=e,b.uAppear.value=s;for(let n=0;n<p;n++){const u=t?t[n]:1;x.setW(n,Math.max(0,u)),S.setZ(n,Math.max(.001,o*Math.min(1,u*1.4)))}x.needsUpdate=!0,S.needsUpdate=!0},floatAt(e,t){const o=d[e],r=o.s,s=X(r,t),n=[i[0]*.8+-i[1]*o.side*.6,0,i[1]*.8+i[0]*o.side*.6],u=Math.hypot(n[0],n[2]);return[s[0]+n[0]/u*(.012+o.r*.9),s[1]+o.r*.3,s[2]+n[2]/u*(.012+o.r*.9)]},update(){},dispose(){h.dispose(),z.dispose(),c.dispose(),A.dispose(),l.dispose(),V.dispose(),_.dispose(),T.dispose()}}}export{J as createYoungKelp};
+  }`,_=new i.ShaderMaterial({vertexShader:H,fragmentShader:X,uniforms:g,side:i.DoubleSide});_.extensions={derivatives:!0};const $=new i.Mesh(u,_);$.frustumCulled=!1;const C=new i.Group;C.add(W,D,$),d.forEach((e,t)=>{x.setXYZW(t,e.s,e.side,e.r,1),P.setXYZW(t,e.s,e.side,e.len,e.w),z.setXYZW(t,(e.tw-.5)*2,e.tw,1,0)});const q=(e,t)=>{const o=e/f,r=Math.sin(t*.7-e*.21+.9)*.16*o*o+Math.sin(t*.37+e*.13)*.07*o,n=[b.x,b.y+e,b.z];n[0]+=a[0]*(.22*o*o+r),n[2]+=a[1]*(.22*o*o+r);const l=.05*Math.sin(e*.6+t*.31)*o+.09*Math.sin(e*.75+.6);n[0]+=-a[1]*l,n[2]+=a[0]*l;const s=.05*Math.sin(e*1.3+2);return n[0]+=a[0]*s,n[2]+=a[1]*s,n};return{object:C,count:h,floats:d,set({t:e=0,formed:t=null,blades:o=1,visible:r=!0,appear:n=1,front:l=!1}={}){C.visible=r&&n>.001,g.uFront.value=l?1:0,g.uTime.value=e,g.uAppear.value=n;for(let s=0;s<h;s++){const G=t?t[s]:1;x.setW(s,Math.max(0,G)),z.setZ(s,Math.max(.001,o*Math.min(1,G*1.4)))}x.needsUpdate=!0,z.needsUpdate=!0},floatAt(e,t){const o=d[e],r=o.s,n=q(r,t),l=[a[0]*.8+-a[1]*o.side*.6,0,a[1]*.8+a[0]*o.side*.6],s=Math.hypot(l[0],l[2]);return[n[0]+l[0]/s*(.012+o.r*.9),n[1]+o.r*.3,n[2]+l[2]/s*(.012+o.r*.9)]},update(){},dispose(){p.dispose(),B.dispose(),c.dispose(),A.dispose(),u.dispose(),U.dispose(),V.dispose(),_.dispose()}}}export{Q as createYoungKelp};
