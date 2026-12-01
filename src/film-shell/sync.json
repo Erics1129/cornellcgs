@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T01:36:17.132Z",
+ "at": "2026-12-01T04:57:44.240Z",
  "from": "/Users/eric/Claude/cgs-redesign/picker",
  "minified": true,
  "three": "0.170.0",
@@ -251,9 +251,13 @@
    8093,
    "0ce800107862"
   ],
+  "kit/actors/shared.js": [
+   7525,
+   "fc192fced01f"
+  ],
   "kit/actors/stage.js": [
-   17169,
-   "ac832233487a"
+   17456,
+   "6177d9a25e31"
   ],
   "kit/camera.js": [
    36301,
@@ -560,8 +564,8 @@
    "e1a87e5c85b6"
   ],
   "kit/worlds/galaxy/common.js": [
-   2810,
-   "261209d38394"
+   3242,
+   "5e4a4ba4bfa1"
   ],
   "kit/worlds/galaxy/deepsky.js": [
    13016,
@@ -592,8 +596,8 @@
    "814927722bcb"
   ],
   "kit/worlds/galaxy/sky.js": [
-   10233,
-   "d6c9b1b0e575"
+   10319,
+   "6011c93d378b"
   ],
   "kit/worlds/hold.js": [
    923,
@@ -1528,8 +1532,8 @@
    "f24c3725dcb1"
   ],
   "site/film.js": [
-   28297,
-   "d4d167a211b1"
+   30782,
+   "3c503179ada1"
   ],
   "site/host.js": [
    418,
@@ -1984,8 +1988,8 @@
    "f3dd19d464b5"
   ],
   "preload.json": [
-   1947,
-   "34e96eae39a2"
+   1979,
+   "89c2ec0716e2"
   ]
  }
 }

@@ -17,6 +17,7 @@
   "/film/kit/feel-scrub.js",
   "/film/kit/ease.js",
   "/film/site/mount.js",
+  "/film/kit/actors/shared.js",
   "/film/kit/feel-sound.js",
   "/film/kit/names.js",
   "/film/protos/loader-b/index.js",
@@ -52,6 +53,6 @@
   "/film/site/stills/loader-b/in.jpg",
   "/film/protos/loader-b/sky.jpg"
  ],
- "bytes": 1057343,
- "gzip": 317812
+ "bytes": 1067640,
+ "gzip": 321615
 }
