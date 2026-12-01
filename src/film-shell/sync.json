@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T04:57:44.240Z",
+ "at": "2026-12-01T06:15:00.856Z",
  "from": "/Users/eric/Claude/cgs-redesign/picker",
  "minified": true,
  "three": "0.170.0",
@@ -19,7 +19,7 @@
   "cut-next",
   "cut-games",
   "cut-events",
-  "dropin-a",
+  "cut-dropin",
   "cut-join",
   "cut-end"
  ],
@@ -35,6 +35,7 @@
  "protos": [
   "cut-alphago",
   "cut-code",
+  "cut-dropin",
   "cut-end",
   "cut-events",
   "cut-games",
@@ -46,7 +47,6 @@
   "cut-stars",
   "cut-who",
   "cut-work",
-  "dropin-a",
   "loader-b",
   "name-a",
   "name-b",
@@ -62,6 +62,7 @@
  ],
  "films": [
   "ocean-deep",
+  "soda-ice",
   "spiral",
   "track",
   "west"
@@ -122,6 +123,34 @@
   "films/ocean-deep/track.json": [
    114584,
    "47b5a0ddee85"
+  ],
+  "films/soda-ice/depth.json": [
+   745,
+   "ba6a6e248639"
+  ],
+  "films/soda-ice/depth.png": [
+   1169729,
+   "d7ee03695c0f"
+  ],
+  "films/soda-ice/film.mp4": [
+   4374413,
+   "24058b1c5461"
+  ],
+  "films/soda-ice/live.js": [
+   3449,
+   "c861ca93840d"
+  ],
+  "films/soda-ice/poster.jpg": [
+   116350,
+   "395b32a7d7a0"
+  ],
+  "films/soda-ice/still.jpg": [
+   161074,
+   "539635ea7d8b"
+  ],
+  "films/soda-ice/track.json": [
+   50548,
+   "232e107a9e54"
   ],
   "films/spiral/depth.json": [
    682,
@@ -755,6 +784,42 @@
    11682,
    "24d9e036a243"
   ],
+  "protos/cut-dropin/index.js": [
+   7508,
+   "25b7ea920b07"
+  ],
+  "protos/cut-dropin/poster.jpg": [
+   107434,
+   "34887a820ec0"
+  ],
+  "protos/cut-dropin/seam-in.jpg": [
+   188382,
+   "ce1edfa2280c"
+  ],
+  "protos/cut-dropin/seam-out.jpg": [
+   165062,
+   "7753481434ce"
+  ],
+  "protos/cut-dropin/sfx/bubbles.mp3": [
+   42363,
+   "bfcf4e746b01"
+  ],
+  "protos/cut-dropin/sfx/fizz.mp3": [
+   32018,
+   "11c707cc19e2"
+  ],
+  "protos/cut-dropin/sfx/plop.mp3": [
+   24913,
+   "edd572ccbf4b"
+  ],
+  "protos/cut-dropin/sound.js": [
+   5451,
+   "24dc1c7a7d7e"
+  ],
+  "protos/cut-dropin/words.js": [
+   4535,
+   "220d0763dd8d"
+  ],
   "protos/cut-end/backdrop.js": [
    7539,
    "e8c003042f68"
@@ -808,8 +873,8 @@
    "0204f7391652"
   ],
   "protos/cut-events/index.js": [
-   19132,
-   "a432289284fe"
+   19181,
+   "8bbd944fa8b0"
   ],
   "protos/cut-events/poster.jpg": [
    34844,
@@ -1155,26 +1220,6 @@
    11377,
    "f29cdafb3f31"
   ],
-  "protos/dropin-a/index.js": [
-   10449,
-   "637424df3997"
-  ],
-  "protos/dropin-a/lib.js": [
-   4106,
-   "0de76c51f654"
-  ],
-  "protos/dropin-a/poster.jpg": [
-   123537,
-   "8940d0e57263"
-  ],
-  "protos/dropin-a/shot.js": [
-   10109,
-   "002c7113c22d"
-  ],
-  "protos/dropin-a/surface.js": [
-   17241,
-   "09cc5b5fa78e"
-  ],
   "protos/loader-b/common.js": [
    7572,
    "45bffd94263e"
@@ -1503,6 +1548,10 @@
    2156,
    "acff205f97ce"
   ],
+  "site/chrome/preflight.js": [
+   16866,
+   "f8e2e689a332"
+  ],
   "site/chrome/proof/kitpatch/feel-sound.js": [
    13718,
    "3cfc36ac8c10"
@@ -1572,8 +1621,8 @@
    "0d3f61b263e7"
   ],
   "site/main.js": [
-   15644,
-   "0a45279f4190"
+   15913,
+   "bde86b5703eb"
   ],
   "site/meta.json": [
    9194,
@@ -1620,12 +1669,12 @@
    "fa252eb858f8"
   ],
   "site/scenes.js": [
-   14904,
-   "f533886b57e7"
+   14603,
+   "fa7c8d41185e"
   ],
   "site/site.css": [
-   10351,
-   "dea1337d38d3"
+   10235,
+   "18376186d143"
   ],
   "site/stills/alphago-b/in.jpg": [
    157775,
@@ -1636,8 +1685,8 @@
    "c5b58bb705aa"
   ],
   "site/stills/assets.json": [
-   7608,
-   "ab2bc0312a52"
+   7819,
+   "7c5c2cec043c"
   ],
   "site/stills/code-a/in.jpg": [
    222699,
@@ -1648,8 +1697,8 @@
    "8b916033592d"
   ],
   "site/stills/contexts.json": [
-   463,
-   "259da5cf9674"
+   478,
+   "25811112d8e4"
   ],
   "site/stills/cut-alphago/in.jpg": [
    17866,
@@ -1666,6 +1715,14 @@
   "site/stills/cut-code/out.jpg": [
    131253,
    "592f29103dfe"
+  ],
+  "site/stills/cut-dropin/in.jpg": [
+   147308,
+   "3ebe426f7dc4"
+  ],
+  "site/stills/cut-dropin/out.jpg": [
+   153016,
+   "cf298ec4f890"
   ],
   "site/stills/cut-end/in.jpg": [
    133287,
@@ -1704,8 +1761,8 @@
    "69c7b84001e7"
   ],
   "site/stills/cut-join/out.jpg": [
-   133409,
-   "563c2543c879"
+   133411,
+   "e8ace69df814"
   ],
   "site/stills/cut-next/in.jpg": [
    115932,
@@ -1989,7 +2046,57 @@
   ],
   "preload.json": [
    1979,
-   "89c2ec0716e2"
+   "e9602d0a4ccf"
+  ],
+  "protos/dropin-a/index.js": [
+   10449,
+   "637424df3997"
+  ],
+  "protos/dropin-a/lib.js": [
+   4106,
+   "0de76c51f654"
+  ],
+  "protos/dropin-a/poster.jpg": [
+   123537,
+   "8940d0e57263"
+  ],
+  "protos/dropin-a/shot.js": [
+   10109,
+   "002c7113c22d"
+  ],
+  "protos/dropin-a/surface.js": [
+   17241,
+   "09cc5b5fa78e"
+  ]
+ },
+ "overlay": {
+  "note": "a partial release: only the finished paths of this sync were kept; every other file is the live copy",
+  "live": "c1fc757",
+  "putBack": [
+   "kit/actors/shared.js",
+   "kit/actors/stage.js",
+   "kit/feel-gl.js",
+   "protos/cut-games/index.js",
+   "protos/cut-games/seam.js",
+   "protos/cut-guandan/index.js",
+   "protos/cut-guandan/scene.js",
+   "protos/cut-join/index.js",
+   "protos/cut-who/index.js",
+   "site/chrome/menu.js",
+   "site/film.js",
+   "site/mount.js",
+   "protos/dropin-a/index.js",
+   "protos/dropin-a/lib.js",
+   "protos/dropin-a/poster.jpg",
+   "protos/dropin-a/shot.js",
+   "protos/dropin-a/surface.js"
+  ],
+  "leftOut": [
+   "films/take-games",
+   "films/take-guandan",
+   "films/take-join",
+   "films/take-who",
+   "protos/cut-guandan"
   ]
  }
 }

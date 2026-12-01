@@ -82,6 +82,9 @@ async function visit(page, url, kind) {
 }
 
 console.log(`film-smoke: ${DIST}${ALSO ? ' + ' + ALSO : ''} at ${server.url}`)
+// Cloudflare's own trace address (the loading screen's terminal asks it for the visitor's address) exists only behind
+// Cloudflare: a local preview answers 404 for it, which is expected, not a fault
+const cfOnly = (u) => !/cornellcgs\.org/.test(server.url) && /\/cdn-cgi\/trace$/.test(u.split('?')[0])
 const linkSet = new Set()
 for (const p of pages) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
@@ -91,7 +94,8 @@ for (const p of pages) {
   await page.screenshot({ path: shot })
   // Google's sign-in button refuses any origin but cornellcgs.org's: on a local preview that is expected, not a fault
   const localOnly = (u) => !/cornellcgs\.org/.test(server.url) && /^https:\/\/accounts\.google\.com\/gsi\//.test(u)
-  const bad = r.reqs.filter((q) => (q.status === 0 || q.status >= 400) && !localOnly(q.url))
+  const bad = r.reqs.filter((q) => (q.status === 0 || q.status >= 400) && !localOnly(q.url) && !cfOnly(q.url))
+  if (r.reqs.some((q) => q.status === 404 && cfOnly(q.url))) { const i = r.errors.findIndex((e) => /status of 404/.test(e)); if (i >= 0) r.errors.splice(i, 1) }
   r.errors = r.errors.filter((e) => !/GSI_LOGGER\]: The given origin is not allowed/.test(e) && !(/status of 403/.test(e) && r.reqs.some((q) => q.status === 403 && localOnly(q.url))))
   r.reqs = r.reqs.filter((q) => !/^(blob|data):/.test(q.url)) // env.asset's blob URLs are the page's own files
   const local = r.reqs.filter((q) => sameOrigin(q.url))
@@ -112,7 +116,7 @@ for (const p of pages) {
 
 // every address and file the pages name, once (same origin only), as GitHub Pages would answer it
 const crawl = { checked: 0, bad: [] }
-for (const u of [...linkSet].filter(sameOrigin)) {
+for (const u of [...linkSet].filter(sameOrigin).filter((u) => !cfOnly(u))) {
   const res = await fetch(u, { method: 'GET', redirect: 'follow' }).catch((e) => ({ status: 0, statusText: String(e) }))
   crawl.checked++
   if (!res.ok) { crawl.bad.push({ url: u, status: res.status }); fail(`crawl: ${res.status} ${u}`) }

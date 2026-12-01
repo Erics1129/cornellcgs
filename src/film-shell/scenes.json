@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T05:20:46.424Z",
+ "generated": "2026-12-01T06:10:04.678Z",
  "scenes": [
   {
    "contexts": 1,
@@ -49,7 +49,6 @@
    },
    "modules": [
     "protos/loader-b/index.js",
-    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "kit/film.js",
     "kit/actors.js",
     "kit/track.js",
@@ -123,7 +122,6 @@
    },
    "modules": [
     "protos/name-b/index.js",
-    "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "kit/actors.js",
     "kit/track.js",
     "kit/actors/stage.js",
@@ -852,9 +850,9 @@
    "seconds": 10,
    "kind": "scroll",
    "clock": false,
-   "seam": "veil",
+   "seam": "match",
    "planSeam": "match",
-   "seamDiff": 133,
+   "seamDiff": 3.1,
    "seamNote": null,
    "status": "final",
    "name": "Ring the bell",
@@ -874,51 +872,59 @@
   {
    "contexts": 1,
    "assets": [
-    "poster.jpg",
-    "../../kit/worlds/ocean/assets/sand_col_256.jpg",
-    "../../kit/worlds/ocean/assets/sand_nor_256.jpg",
-    "../../kit/worlds/ocean/assets/boulder_col_256.jpg",
-    "../../kit/worlds/ocean/assets/boulder_nor_256.jpg",
-    "../../kit/worlds/ocean/assets/sand_col_1k.jpg",
-    "../../kit/worlds/ocean/assets/sand_nor_1k.jpg",
-    "../../kit/worlds/ocean/assets/boulder_col_1k.jpg",
-    "../../kit/worlds/ocean/assets/boulder_nor_1k.jpg"
+    "seam-in.jpg",
+    "seam-out.jpg",
+    "../../films/soda-ice/poster.jpg",
+    "../../films/soda-ice/track.json",
+    "../../films/soda-ice/film.mp4",
+    "../../films/soda-ice/depth.json",
+    "../../films/soda-ice/depth.png"
    ],
    "assetBytes": [
-    123537,
-    34020,
-    38051,
-    27349,
-    21177,
-    549373,
-    720360,
-    419914,
-    368146
+    188382,
+    165062,
+    116350,
+    50754,
+    4374413,
+    942,
+    1169729
    ],
    "stillsWebkit": false,
    "k": 15,
    "slot": "dropin",
    "title": "Drop in",
    "world": "ocean",
-   "id": "dropin-a",
-   "dir": "dropin-a",
-   "first": false,
-   "held": [
-    "cut-dropin"
-   ],
+   "id": "cut-dropin",
+   "dir": "cut-dropin",
+   "first": true,
+   "held": [],
    "seconds": 9,
    "kind": "scroll",
    "clock": false,
-   "seam": "veil",
+   "seam": "match",
    "planSeam": "match",
-   "seamDiff": 106,
+   "seamDiff": 2.9,
    "seamNote": null,
-   "status": "pick",
-   "name": "Like the ice",
-   "poster": "protos/dropin-a/poster.jpg",
+   "status": "final",
+   "name": "Drop in",
+   "poster": "protos/cut-dropin/poster.jpg",
    "stills": true,
-   "seamIn": null,
-   "seamOut": null
+   "seamIn": {
+    "at": [
+     0.6,
+     0.35
+    ],
+    "size": 0.045,
+    "tone": "#b66015"
+   },
+   "seamOut": {
+    "at": [
+     0.65,
+     0.19
+    ],
+    "size": 0.16,
+    "tone": "#fdc8ad"
+   }
   },
   {
    "contexts": 1,
