@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T06:53:07.339Z",
+ "generated": "2026-12-01T16:17:32.415Z",
  "scenes": [
   {
    "contexts": 1,
@@ -414,8 +414,22 @@
   },
   {
    "contexts": 1,
-   "assets": [],
-   "assetBytes": [],
+   "assets": [
+    "../../films/take-who/poster.jpg",
+    "../../films/take-who/track.json",
+    "../../films/take-who/film.mp4",
+    "../../films/take-who/height.json",
+    "../../films/take-who/depth.json",
+    "../../films/take-who/depth.png"
+   ],
+   "assetBytes": [
+    94437,
+    50549,
+    3946347,
+    260837,
+    863,
+    614290
+   ],
    "stillsWebkit": false,
    "k": 6,
    "slot": "who",
@@ -455,8 +469,22 @@
   },
   {
    "contexts": 1,
-   "assets": [],
-   "assetBytes": [],
+   "assets": [
+    "../../films/take-guandan/track.json",
+    "../../films/take-guandan/poster.jpg",
+    "../../films/take-guandan/film.mp4",
+    "../../films/take-guandan/height.json",
+    "../../films/take-guandan/depth.json",
+    "../../films/take-guandan/depth.png"
+   ],
+   "assetBytes": [
+    49156,
+    66186,
+    4384053,
+    116405,
+    877,
+    661420
+   ],
    "stillsWebkit": false,
    "k": 7,
    "slot": "guandan",

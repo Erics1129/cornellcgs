@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T06:53:47.983Z",
+ "at": "2026-12-01T16:18:22.204Z",
  "from": "/Users/eric/Claude/cgs-redesign/picker",
  "minified": true,
  "three": "0.170.0",
@@ -64,6 +64,8 @@
   "ocean-deep",
   "soda-ice",
   "spiral",
+  "take-guandan",
+  "take-who",
   "track",
   "west"
  ],
@@ -102,7 +104,7 @@
   ],
   "films/ocean-deep/film.mp4": [
    3915688,
-   "d771c518b64f"
+   "877c16ff2679"
   ],
   "films/ocean-deep/glow.mp4": [
    100962,
@@ -134,7 +136,7 @@
   ],
   "films/soda-ice/film.mp4": [
    4374413,
-   "24058b1c5461"
+   "b32553bdb87f"
   ],
   "films/soda-ice/live.js": [
    3449,
@@ -179,6 +181,66 @@
   "films/spiral/track.json": [
    40611,
    "c5969db8022f"
+  ],
+  "films/take-guandan/depth.json": [
+   682,
+   "d4995f398bb0"
+  ],
+  "films/take-guandan/depth.png": [
+   661420,
+   "4ded2abccabf"
+  ],
+  "films/take-guandan/film.mp4": [
+   4384053,
+   "ee25eb7f7dc0"
+  ],
+  "films/take-guandan/height.json": [
+   116403,
+   "48632c0db462"
+  ],
+  "films/take-guandan/live.js": [
+   3710,
+   "fff6e99fc8f5"
+  ],
+  "films/take-guandan/poster.jpg": [
+   66186,
+   "3de04f61f274"
+  ],
+  "films/take-guandan/still.jpg": [
+   87790,
+   "9c9006d9e2f9"
+  ],
+  "films/take-guandan/track.json": [
+   48912,
+   "f358e141ee74"
+  ],
+  "films/take-who/depth.json": [
+   666,
+   "1ad4855bda97"
+  ],
+  "films/take-who/depth.png": [
+   614290,
+   "0afdac6a16e6"
+  ],
+  "films/take-who/film.mp4": [
+   3946347,
+   "17f507c04edd"
+  ],
+  "films/take-who/height.json": [
+   260837,
+   "133e689b5d82"
+  ],
+  "films/take-who/live.js": [
+   7193,
+   "849f73fead87"
+  ],
+  "films/take-who/poster.jpg": [
+   94437,
+   "13546923a2a6"
+  ],
+  "films/take-who/track.json": [
+   49613,
+   "0b5845bb1e4f"
   ],
   "films/track/depth.json": [
    678,
@@ -405,8 +467,8 @@
    "344ba3128736"
   ],
   "kit/plate.js": [
-   25704,
-   "f7b75f9b1aee"
+   28141,
+   "4da9217e6b12"
   ],
   "kit/props/blocks.js": [
    9090,
@@ -453,8 +515,8 @@
    "44b8ee454cf0"
   ],
   "kit/worlds/filmlook.js": [
-   9217,
-   "979dbffdae29"
+   10130,
+   "584dc864889f"
   ],
   "kit/worlds/future/assets/spiral-86.jpg": [
    32833,
@@ -893,8 +955,8 @@
    "e900abf85914"
   ],
   "protos/cut-games/index.js": [
-   24475,
-   "786b5b9f1936"
+   24568,
+   "e413e7741c34"
   ],
   "protos/cut-games/ink.js": [
    12972,
@@ -913,8 +975,8 @@
    "abeb3447b641"
   ],
   "protos/cut-games/seam.js": [
-   14887,
-   "57c0a5ddcc0b"
+   15007,
+   "77c5a3be44e3"
   ],
   "protos/cut-games/shot.js": [
    4343,
@@ -925,16 +987,20 @@
    "0c9e1c0a5045"
   ],
   "protos/cut-games/words.js": [
-   9869,
-   "d38e0478ccd1"
+   10034,
+   "c06fe003f97a"
+  ],
+  "protos/cut-guandan/film.js": [
+   6847,
+   "90ddd665b177"
   ],
   "protos/cut-guandan/hand.js": [
    2566,
    "e89fdcc90857"
   ],
   "protos/cut-guandan/index.js": [
-   19593,
-   "4588a77a45c0"
+   20253,
+   "4ff7d2e5b73a"
   ],
   "protos/cut-guandan/lib.js": [
    4814,
@@ -949,8 +1015,8 @@
    "a63cc50c95d8"
   ],
   "protos/cut-guandan/scene.js": [
-   2247,
-   "03e5b2149762"
+   2448,
+   "9c613bf698e9"
   ],
   "protos/cut-guandan/seamfx.js": [
    4581,
@@ -969,8 +1035,8 @@
    "edb39162ef10"
   ],
   "protos/cut-join/index.js": [
-   24320,
-   "09af306f69a4"
+   24483,
+   "04418e30ab82"
   ],
   "protos/cut-join/marks.js": [
    7964,
@@ -993,8 +1059,8 @@
    "d3d3c4955528"
   ],
   "protos/cut-join/young.js": [
-   9660,
-   "5cd509105139"
+   10418,
+   "2c8299560700"
   ],
   "protos/cut-next/backdrop.js": [
    8445,
@@ -1053,8 +1119,8 @@
    "cb015cc5fdfe"
   ],
   "protos/cut-poker/film.js": [
-   7955,
-   "5be6c6011b03"
+   7963,
+   "f09121852076"
   ],
   "protos/cut-poker/hallmap.js": [
    1328,
@@ -1062,7 +1128,7 @@
   ],
   "protos/cut-poker/index.js": [
    33826,
-   "7fbd77f5e75a"
+   "c00ae58959ab"
   ],
   "protos/cut-poker/lib.js": [
    8934,
@@ -1153,8 +1219,8 @@
    "95b93b48aeae"
   ],
   "protos/cut-who/index.js": [
-   20545,
-   "15c1c8963d04"
+   20633,
+   "7e8132cc535d"
   ],
   "protos/cut-who/lib.js": [
    2506,
@@ -1669,8 +1735,8 @@
    "fa252eb858f8"
   ],
   "site/scenes.js": [
-   14603,
-   "cf17d6419a4b"
+   15103,
+   "016ad3ea3b68"
   ],
   "site/site.css": [
    10235,
@@ -1685,8 +1751,8 @@
    "c5b58bb705aa"
   ],
   "site/stills/assets.json": [
-   7819,
-   "7c5c2cec043c"
+   8245,
+   "07ba0b7ec0d8"
   ],
   "site/stills/code-a/in.jpg": [
    222699,
@@ -1737,8 +1803,8 @@
    "1990eba15641"
   ],
   "site/stills/cut-events/out.jpg": [
-   163527,
-   "0647905b5558"
+   163577,
+   "ea6c32b912c4"
   ],
   "site/stills/cut-games/in.jpg": [
    73658,
@@ -1749,12 +1815,12 @@
    "66fca8998a39"
   ],
   "site/stills/cut-guandan/in.jpg": [
-   20326,
-   "c26ba15a8b66"
+   20358,
+   "8311f3691c29"
   ],
   "site/stills/cut-guandan/out.jpg": [
-   115995,
-   "99c5051427be"
+   116069,
+   "4277fba79ec0"
   ],
   "site/stills/cut-join/in.jpg": [
    112540,
@@ -1797,12 +1863,12 @@
    "63d00515dd53"
   ],
   "site/stills/cut-who/in.jpg": [
-   130234,
-   "f4e7a871489f"
+   130280,
+   "9d86e1b103f7"
   ],
   "site/stills/cut-who/out.jpg": [
-   19304,
-   "2cecf8fc5fc3"
+   18962,
+   "1258d965d1a2"
   ],
   "site/stills/cut-work/in.jpg": [
    166582,
@@ -2046,28 +2112,17 @@
   ],
   "preload.json": [
    1979,
-   "e9602d0a4ccf"
+   "072478ec3e43"
   ]
  },
  "overlay": {
   "note": "a partial release: the unfinished paths of this sync were put back to the live copy",
-  "live": "1a5352892a8b6853a0daeaf13584037fed88e6be",
-  "putBack": [
-   "protos/cut-games/index.js",
-   "protos/cut-games/seam.js",
-   "protos/cut-guandan/index.js",
-   "protos/cut-guandan/scene.js",
-   "protos/cut-join/index.js",
-   "protos/cut-poker/index.js",
-   "protos/cut-who/index.js"
-  ],
+  "live": "b81cb972bd8dba643e489f9499657d3db8d47189",
+  "putBack": [],
   "leftOut": [
    "films/take-games",
-   "films/take-guandan",
    "films/take-join",
-   "films/take-poker",
-   "films/take-who",
-   "protos/cut-guandan"
+   "films/take-poker"
   ]
  }
 }
