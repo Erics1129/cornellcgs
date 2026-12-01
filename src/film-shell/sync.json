@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T06:15:00.856Z",
+ "at": "2026-12-01T06:53:47.983Z",
  "from": "/Users/eric/Claude/cgs-redesign/picker",
  "minified": true,
  "three": "0.170.0",
@@ -281,12 +281,12 @@
    "0ce800107862"
   ],
   "kit/actors/shared.js": [
-   7525,
-   "fc192fced01f"
+   8249,
+   "ffedb4e51174"
   ],
   "kit/actors/stage.js": [
-   17456,
-   "6177d9a25e31"
+   17617,
+   "98d88ea91a19"
   ],
   "kit/camera.js": [
    36301,
@@ -309,8 +309,8 @@
    "edef35ce13ce"
   ],
   "kit/feel-gl.js": [
-   4881,
-   "d265d33247a2"
+   4912,
+   "87fd5128c2da"
   ],
   "kit/feel-parts.js": [
    22003,
@@ -1541,8 +1541,8 @@
    "2206942cb8a9"
   ],
   "site/chrome/menu.js": [
-   47167,
-   "257e5e2e1836"
+   47195,
+   "f370c3a5ca58"
   ],
   "site/chrome/passage.js": [
    2156,
@@ -1581,8 +1581,8 @@
    "f24c3725dcb1"
   ],
   "site/film.js": [
-   30782,
-   "3c503179ada1"
+   33204,
+   "895142e80198"
   ],
   "site/host.js": [
    418,
@@ -1629,8 +1629,8 @@
    "c53a4151739d"
   ],
   "site/mount.js": [
-   2130,
-   "44d986946edb"
+   2145,
+   "f8b51b074906"
   ],
   "site/og/about.jpg": [
    65178,
@@ -1670,7 +1670,7 @@
   ],
   "site/scenes.js": [
    14603,
-   "fa7c8d41185e"
+   "cf17d6419a4b"
   ],
   "site/site.css": [
    10235,
@@ -1737,8 +1737,8 @@
    "1990eba15641"
   ],
   "site/stills/cut-events/out.jpg": [
-   163577,
-   "ea6c32b912c4"
+   163527,
+   "0647905b5558"
   ],
   "site/stills/cut-games/in.jpg": [
    73658,
@@ -1761,8 +1761,8 @@
    "69c7b84001e7"
   ],
   "site/stills/cut-join/out.jpg": [
-   133411,
-   "e8ace69df814"
+   133409,
+   "563c2543c879"
   ],
   "site/stills/cut-next/in.jpg": [
    115932,
@@ -2047,54 +2047,25 @@
   "preload.json": [
    1979,
    "e9602d0a4ccf"
-  ],
-  "protos/dropin-a/index.js": [
-   10449,
-   "637424df3997"
-  ],
-  "protos/dropin-a/lib.js": [
-   4106,
-   "0de76c51f654"
-  ],
-  "protos/dropin-a/poster.jpg": [
-   123537,
-   "8940d0e57263"
-  ],
-  "protos/dropin-a/shot.js": [
-   10109,
-   "002c7113c22d"
-  ],
-  "protos/dropin-a/surface.js": [
-   17241,
-   "09cc5b5fa78e"
   ]
  },
  "overlay": {
-  "note": "a partial release: only the finished paths of this sync were kept; every other file is the live copy",
-  "live": "c1fc757",
+  "note": "a partial release: the unfinished paths of this sync were put back to the live copy",
+  "live": "1a5352892a8b6853a0daeaf13584037fed88e6be",
   "putBack": [
-   "kit/actors/shared.js",
-   "kit/actors/stage.js",
-   "kit/feel-gl.js",
    "protos/cut-games/index.js",
    "protos/cut-games/seam.js",
    "protos/cut-guandan/index.js",
    "protos/cut-guandan/scene.js",
    "protos/cut-join/index.js",
-   "protos/cut-who/index.js",
-   "site/chrome/menu.js",
-   "site/film.js",
-   "site/mount.js",
-   "protos/dropin-a/index.js",
-   "protos/dropin-a/lib.js",
-   "protos/dropin-a/poster.jpg",
-   "protos/dropin-a/shot.js",
-   "protos/dropin-a/surface.js"
+   "protos/cut-poker/index.js",
+   "protos/cut-who/index.js"
   ],
   "leftOut": [
    "films/take-games",
    "films/take-guandan",
    "films/take-join",
+   "films/take-poker",
    "films/take-who",
    "protos/cut-guandan"
   ]
