@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cornell CGS: Cornell Computational Game Society</title>
-<meta name="description" content="Cornell Computational Game Society. We build game AI.">
+<meta name="theme-color" content="#05193a">
+<meta name="description" content="A Cornell club that builds game AI and has fun doing it.">
 <!--home:head-->
 <link rel="canonical" href="https://cornellcgs.org/">
 <link rel="icon" href="/film/site/icons/favicon.svg" type="image/svg+xml">
@@ -16,7 +17,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://cornellcgs.org/">
 <meta property="og:title" content="Cornell CGS: Cornell Computational Game Society">
-<meta property="og:description" content="Cornell Computational Game Society. We build game AI.">
+<meta property="og:description" content="A Cornell club that builds game AI and has fun doing it.">
 <meta property="og:image" content="https://cornellcgs.org/film/site/og/home.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +25,7 @@
 <meta property="og:image:alt" content="Cornell Computational Game Society: a frame of the film">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cornell CGS: Cornell Computational Game Society">
-<meta name="twitter:description" content="Cornell Computational Game Society. We build game AI.">
+<meta name="twitter:description" content="A Cornell club that builds game AI and has fun doing it.">
 <meta name="twitter:image" content="https://cornellcgs.org/film/site/og/home.jpg">
 <meta name="twitter:image:alt" content="Cornell Computational Game Society: a frame of the film">
 <script type="application/ld+json">
@@ -98,6 +99,7 @@
 <!--/home:head-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/home/hero-deep.jpg">
 <style>
@@ -213,7 +215,7 @@ body.opening .card3 { display: block; }
 .card3 .sheen { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; }
 
 /* ---------------- places ---------------- */
-.place { position: relative; min-height: 100vh; padding: 0 var(--m); }
+.place { position: relative; min-height: 100vh; min-height: 100svh; padding: 0 var(--m); }
 .head h2, .giant, h1 { font-family: var(--post); text-transform: uppercase; font-weight: 900; line-height: .9; letter-spacing: .004em; }
 .head { position: relative; z-index: 2; }
 .head .slate { margin-bottom: 14px; }
@@ -223,13 +225,13 @@ body.opening .card3 { display: block; }
 .bh { transition: opacity .32s; }
 
 /* 1. the first page */
-.hero { height: 100vh; min-height: 560px; }
-.hero .words { position: absolute; left: var(--m); bottom: clamp(30px, 9vh, 92px); max-width: min(760px, 58vw); }
+.hero { height: 100vh; height: 100svh; min-height: 560px; }
+.hero .words { position: absolute; left: var(--m); bottom: clamp(30px, 9vh, 92px); bottom: clamp(30px, 9svh, 92px); max-width: min(760px, 58vw); }
 .over { margin-bottom: 18px; }
 h1 { font-size: clamp(64px, 10.4vw, 176px); line-height: .86; }
 h1 span { display: block; }
 .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.bill { position: absolute; right: var(--m); bottom: clamp(30px, 9vh, 92px); width: min(380px, 30vw); font: 500 11.5px/1.75 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); text-align: right; }
+.bill { position: absolute; right: var(--m); bottom: clamp(30px, 9vh, 92px); bottom: clamp(30px, 9svh, 92px); width: min(380px, 30vw); font: 500 11.5px/1.75 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); text-align: right; }
 .bill b { color: var(--ink); font-weight: 600; }
 .hint { position: absolute; right: var(--m); top: 22px; color: var(--soft); transition: opacity .5s; }
 body.opening .hero .over, body.opening .hero .cta, body.opening .bill, body.opening .hint, body.opening h1 { opacity: 0; }
@@ -237,7 +239,7 @@ body.opening .hero .over, body.opening .hero .cta, body.opening .bill, body.open
 h1 { transition: opacity .5s; }
 
 /* 2. who we are: giant words only */
-.who { display: flex; flex-direction: column; justify-content: center; padding-top: 12vh; padding-bottom: 12vh; }
+.who { display: flex; flex-direction: column; justify-content: center; padding-top: 12vh; padding-top: 12svh; padding-bottom: 12vh; padding-bottom: 12svh; }
 .who .slate { margin-bottom: 26px; }
 .giant { font-size: clamp(34px, 4.7vw, 82px); line-height: .94; max-width: 17em; }
 .giant .ln { display: block; }
@@ -246,7 +248,7 @@ h1 { transition: opacity .5s; }
 .giant .ln:not(:first-child) { color: #cfe3f2; }
 
 /* 3. five things: five glass cards standing in the water */
-.flush { display: grid; grid-template-rows: auto 1fr; padding-top: 14vh; padding-bottom: 8vh; gap: 4vh; }
+.flush { display: grid; grid-template-rows: auto 1fr; padding-top: 14vh; padding-top: 14svh; padding-bottom: 8vh; padding-bottom: 8svh; gap: 4vh; gap: 4svh; }
 .hand { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 1.4vw, 24px); perspective: 1400px; }
 .gcard { width: clamp(170px, 17.6vw, 290px); aspect-ratio: 5 / 7; flex: none; transform-style: preserve-3d; }
 .gc { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) translate3d(0, var(--ty, 0px), 0); will-change: transform; }
@@ -267,14 +269,14 @@ h1 { transition: opacity .5s; }
 .gc .spec { transform: translateZ(2px); border-radius: 12px; }
 
 /* 4. deal a hand: big moment two, the light table, under glass cards */
-.deal { min-height: 112vh; display: flex; align-items: center; padding-top: 10vh; padding-bottom: 8vh; }
-.deal .scene { position: absolute; inset: -6vh 0; z-index: 0; overflow: hidden; pointer-events: none;
+.deal { min-height: 112vh; min-height: 112svh; display: flex; align-items: center; padding-top: 10vh; padding-top: 10svh; padding-bottom: 8vh; padding-bottom: 8svh; }
+.deal .scene { position: absolute; inset: -6vh 0; inset: -6svh 0; z-index: 0; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent); }
 .deal .scene img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; opacity: 0; transition: opacity 1.2s; transform: translate3d(0, var(--dy, 0px), 0); will-change: transform; }
 .deal .scene img.in { opacity: 1; }
 .deal .scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 40% 50%, rgb(3 14 30 / .55), rgb(3 14 30 / .82)); }
 .dwrap { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 31vw, 470px); grid-template-areas: "head head" "trio slab" "bar slab" "note slab" "last slab" "foot slab"; column-gap: clamp(28px, 4vw, 70px); align-items: start; }
-.deal .head { grid-area: head; margin-bottom: 3vh; }
+.deal .head { grid-area: head; margin-bottom: 3vh; margin-bottom: 3svh; }
 .deal .head h2 { font-size: clamp(40px, 4.6vw, 80px); }
 .trio { grid-area: trio; display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); }
 .hole { display: flex; gap: clamp(10px, 1.2vw, 18px); }
@@ -293,12 +295,12 @@ h1 { transition: opacity .5s; }
 .pct { display: flex; align-items: flex-start; font: 900 clamp(90px, 10vw, 170px)/.82 var(--post); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .pct span { color: var(--cyan); font-size: .42em; margin-left: .04em; }
 .pct em { align-self: flex-end; font: 600 11px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: var(--soft); margin-left: 14px; margin-bottom: .4em; }
-.bar { grid-area: bar; height: 4px; margin-top: 4vh; background: rgb(160 210 255 / .14); border-radius: 2px; overflow: hidden; }
+.bar { grid-area: bar; height: 4px; margin-top: 4vh; margin-top: 4svh; background: rgb(160 210 255 / .14); border-radius: 2px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, #3a9de8, var(--glow)); transform-origin: 0 50%; transform: scaleX(0); transition: transform .25s; box-shadow: 0 0 12px var(--cyan); }
 .note { grid-area: note; margin-top: 12px; font: 600 11.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); font-variant-numeric: tabular-nums; }
 .last { grid-area: last; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 18px; min-height: 48px; }
 .last .lt, .last .vs2 { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin: 0 8px; }
-.dfoot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 4vh; }
+.dfoot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 4vh; margin-top: 4svh; }
 .dfoot p { color: var(--soft); max-width: 26em; font-size: clamp(15px, 1.1vw, 17px); }
 /* the slab: the solver's own loop, engraved in glass, lit as it runs */
 .slab { grid-area: slab; position: relative; align-self: center; padding: 26px 26px 22px; border-radius: 10px; transform: perspective(1200px) rotateY(-9deg); transform-origin: 0 50%;
@@ -321,14 +323,14 @@ h1 { transition: opacity .5s; }
 .slab .work:hover { color: #fff; }
 
 /* 5. mini games: a turning carousel of glass-fronted panels */
-.games { display: grid; grid-template-columns: minmax(260px, .8fr) 1.6fr; grid-template-rows: auto 1fr auto; column-gap: 3vw; padding-top: 12vh; padding-bottom: 8vh; align-items: start; }
+.games { display: grid; grid-template-columns: minmax(260px, .8fr) 1.6fr; grid-template-rows: auto 1fr auto; column-gap: 3vw; padding-top: 12vh; padding-top: 12svh; padding-bottom: 8vh; padding-bottom: 8svh; align-items: start; }
 .games .head { grid-column: 1; grid-row: 1; }
-.carousel { grid-column: 2; grid-row: 1 / span 3; position: relative; height: min(64vh, 40vw); align-self: center; perspective: 1500px; outline: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.carousel { grid-column: 2; grid-row: 1 / span 3; position: relative; height: min(64vh, 40vw); height: min(64svh, 40vw); align-self: center; perspective: 1500px; outline: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .carousel:focus-visible { outline: 1px dashed rgb(160 220 255 / .5); outline-offset: 8px; }
 .carousel.grab { cursor: grabbing; }
 .drum { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
 .panel { position: absolute; left: calc(var(--pw) / -2); top: calc(var(--ph) / -2); width: var(--pw); height: var(--ph); transform-style: preserve-3d; will-change: transform, opacity; }
-.carousel { --pw: min(40vw, 82vh, 640px); --ph: calc(var(--pw) * .5625); }
+.carousel { --pw: min(40vw, 82vh, 640px); --pw: min(40vw, 82svh, 640px); --ph: calc(var(--pw) * .5625); }
 .glassfront { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; background: #071a30;
   box-shadow: 0 0 0 1px rgb(200 235 255 / .3), 0 30px 60px -20px rgb(0 4 12 / .9); }
 .glassfront img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
@@ -347,21 +349,21 @@ h1 { transition: opacity .5s; }
 .cnav .count { color: var(--soft); }
 
 /* 6. the number: zoom out, and out, and out */
-.number { min-height: 100vh; overflow: hidden; padding-top: 12vh; }
+.number { min-height: 100vh; min-height: 100svh; overflow: hidden; padding-top: 12vh; padding-top: 12svh; }
 .number .zoom { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-.steps { position: absolute; z-index: 2; right: var(--m); top: 14vh; width: min(330px, 30vw); }
+.steps { position: absolute; z-index: 2; right: var(--m); top: 14vh; top: 14svh; width: min(330px, 30vw); }
 .steps li { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid rgb(190 230 255 / .16); opacity: .18; transition: opacity .6s; }
 .steps li.on { opacity: 1; }
 .steps li.cur b { color: var(--glow); text-shadow: 0 0 18px rgb(98 200 255 / .6); }
 .steps b { font: 900 clamp(34px, 3vw, 52px)/.9 var(--post); }
 .steps sup, .every sup { font-size: .5em; vertical-align: .9em; line-height: 0; }
 .steps span { color: var(--soft); font-size: 14px; }
-.every { position: absolute; z-index: 2; left: var(--m); right: var(--m); bottom: 11vh; font: 900 clamp(46px, 6.6vw, 118px)/.88 var(--post); text-transform: uppercase; max-width: 12em; opacity: 0; transition: opacity .5s; }
+.every { position: absolute; z-index: 2; left: var(--m); right: var(--m); bottom: 11vh; bottom: 11svh; font: 900 clamp(46px, 6.6vw, 118px)/.88 var(--post); text-transform: uppercase; max-width: 12em; opacity: 0; transition: opacity .5s; }
 .every.on { opacity: 1; }
 
 /* 7. how our AI learns: the ring in glass and light */
-.learn { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding-top: 11vh; padding-bottom: 7vh; text-align: center; }
-.ringbox { position: relative; width: min(64vh, 80vw, 600px); aspect-ratio: 1; margin: 2vh 0; }
+.learn { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding-top: 11vh; padding-top: 11svh; padding-bottom: 7vh; padding-bottom: 7svh; text-align: center; }
+.ringbox { position: relative; width: min(64vh, 80vw, 600px); width: min(64svh, 80vw, 600px); aspect-ratio: 1; margin: 2vh 0; margin: 2svh 0; }
 .ringsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ringsvg .tube { fill: none; stroke: url(#tube); stroke-width: 22; }
 .ringsvg .rimo { fill: none; stroke: rgb(220 242 255 / .45); stroke-width: 1.2; }
@@ -383,36 +385,36 @@ h1 { transition: opacity .5s; }
 .alpha { max-width: 46em; color: var(--soft); font-size: clamp(15px, 1.1vw, 17px); }
 
 /* 8. what comes next: giant words only */
-.next { display: flex; flex-direction: column; justify-content: center; padding-top: 10vh; padding-bottom: 10vh; }
+.next { display: flex; flex-direction: column; justify-content: center; padding-top: 10vh; padding-top: 10svh; padding-bottom: 10vh; padding-bottom: 10svh; }
 .next .head h2 { font-size: clamp(28px, 2.6vw, 44px); color: var(--soft); }
-.goals { margin-top: 5vh; display: grid; gap: 3.2vh; }
+.goals { margin-top: 5vh; margin-top: 5svh; display: grid; gap: 3.2vh; gap: 3.2svh; }
 .goals li { display: grid; grid-template-columns: clamp(40px, 5vw, 80px) 1fr; align-items: baseline; }
 .goals .g { font: 900 clamp(38px, 5.6vw, 100px)/.9 var(--post); text-transform: uppercase; }
 .goals .n { color: var(--glow); }
 
 /* 9. our team: around the line globe */
-.team { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; padding-top: 11vh; padding-bottom: 6vh; }
+.team { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; padding-top: 11vh; padding-top: 11svh; padding-bottom: 6vh; padding-bottom: 6svh; }
 .team .head h2 { font-size: clamp(40px, 4.8vw, 84px); }
 .wstage { position: relative; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2vw; }
-.globe { position: relative; width: min(62vh, 44vw, 620px); aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+.globe { position: relative; width: min(62vh, 44vw, 620px); width: min(62svh, 44vw, 620px); aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
 .globe.grab { cursor: grabbing; }
 .globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .globe #gcube { inset: 39%; width: 22%; height: 22%; }
-.flank { display: grid; gap: 1.6vh; }
-.flank li { font: 800 clamp(24px, 2.3vw, 40px)/1 var(--post); text-transform: uppercase; padding-top: 1.2vh; border-top: 1px solid rgb(190 230 255 / .16); }
+.flank { display: grid; gap: 1.6vh; gap: 1.6svh; }
+.flank li { font: 800 clamp(24px, 2.3vw, 40px)/1 var(--post); text-transform: uppercase; padding-top: 1.2vh; padding-top: 1.2svh; border-top: 1px solid rgb(190 230 255 / .16); }
 .flank.l { text-align: right; } .flank.r { text-align: left; }
 .flank.l li { margin-right: calc(var(--k) * 1.4vw); } .flank.r li { margin-left: calc(var(--k) * 1.4vw); }
 .flank small { display: block; font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em; color: var(--glow); margin-bottom: 6px; }
 .wline { color: var(--soft); max-width: 36em; }
 
 /* 10. events: the split-flap board, in a housing of dark glass and steel */
-.events { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4vh; padding-top: 10vh; padding-bottom: 10vh; }
+.events { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4vh; gap: 4svh; padding-top: 10vh; padding-top: 10svh; padding-bottom: 10vh; padding-bottom: 10svh; }
 .events .head { text-align: center; }
 .events .head h2 { font-size: clamp(40px, 4.6vw, 80px); }
 .housing { position: relative; padding: clamp(12px, 1.4vw, 22px); border-radius: 8px;
   background: linear-gradient(180deg, #8d9aa6, #4b5865 18%, #2b3540 50%, #56636f 82%, #9aa7b2);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1px 0 rgb(0 0 0 / .6), 0 2px 2px rgb(0 0 0 / .5), 0 50px 90px -20px rgb(0 4 12 / .9); }
-.housing::before, .housing::after { content: ""; position: absolute; bottom: 100%; width: 2px; height: 26vh; background: linear-gradient(to top, rgb(170 190 210 / .6), rgb(170 190 210 / .2) 60%, transparent); }
+.housing::before, .housing::after { content: ""; position: absolute; bottom: 100%; width: 2px; height: 26vh; height: 26svh; background: linear-gradient(to top, rgb(170 190 210 / .6), rgb(170 190 210 / .2) 60%, transparent); }
 .housing::before { left: 10%; } .housing::after { right: 10%; }
 .bolt { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9eef3, #6b7884 60%, #2c343c); box-shadow: 0 1px 1px rgb(0 0 0 / .6); }
 .b1 { left: 5px; top: 5px; } .b2 { right: 5px; top: 5px; } .b3 { left: 5px; bottom: 5px; } .b4 { right: 5px; bottom: 5px; }
@@ -425,9 +427,9 @@ h1 { transition: opacity .5s; }
 .enote { color: var(--soft); }
 
 /* 11. drop in: Apply grows until it is the whole screen */
-.end { height: 200vh; padding: 0; }
-.end .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; padding: 0 var(--m); display: flex; flex-direction: column; justify-content: center; }
-.end .head { margin-top: -18vh; }
+.end { height: 200vh; height: 200svh; padding: 0; }
+.end .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 0 var(--m); display: flex; flex-direction: column; justify-content: center; }
+.end .head { margin-top: -18vh; margin-top: -18svh; }
 .end .drop { font-size: clamp(90px, 15vw, 260px); line-height: .84; }
 .end .line { font-size: clamp(17px, 1.4vw, 22px); color: var(--ink); max-width: 30em; }
 .apply { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; gap: .3em; border-radius: calc(4px * (1 - var(--g, 0))); overflow: hidden; color: var(--navy);
@@ -439,7 +441,7 @@ h1 { transition: opacity .5s; }
 .apply .lab, .apply .arr { position: relative; z-index: 1; }
 .apply .arr { font-family: var(--body); font-weight: 400; font-size: .7em; }
 .apply:focus-visible { outline: 3px solid var(--glow); outline-offset: 4px; }
-.chat { position: absolute; z-index: 5; left: 50%; bottom: 5vh; transform: translateX(-50%); font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); padding: 10px 4px; border-bottom: 1px solid rgb(220 240 255 / .4); transition: color .3s; }
+.chat { position: absolute; z-index: 5; left: 50%; bottom: 5vh; bottom: 5svh; transform: translateX(-50%); font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); padding: 10px 4px; border-bottom: 1px solid rgb(220 240 255 / .4); transition: color .3s; }
 .end.full .chat { color: var(--navy); border-bottom-color: rgb(4 19 39 / .45); }
 footer { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 26px var(--m) 30px; font-size: 13px; color: var(--soft); background: #020a16; border-top: 1px solid rgb(190 230 255 / .1); }
 footer a:hover { color: #fff; }
@@ -449,20 +451,20 @@ footer a:hover { color: #fff; }
   .bill { display: none; }
   .hero .words { max-width: none; right: var(--m); }
   .dwrap { grid-template-columns: 1fr; grid-template-areas: "head" "trio" "bar" "note" "last" "foot" "slab"; }
-  .slab { transform: none; margin-top: 4vh; }
-  .deal { min-height: 100vh; }
-  .games { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; row-gap: 3vh; }
+  .slab { transform: none; margin-top: 4vh; margin-top: 4svh; }
+  .deal { min-height: 100vh; min-height: 100svh; }
+  .games { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; row-gap: 3vh; row-gap: 3svh; }
   .games .head, .ginfo, .cnav { grid-column: 1; }
   .carousel { grid-column: 1; grid-row: 2; height: 46vw; --pw: 62vw; }
   .ginfo { grid-row: 3; min-height: 200px; }
   .cnav { grid-row: 4; }
-  .steps { left: var(--m); right: var(--m); top: auto; bottom: 30vh; width: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .every { bottom: 8vh; }
+  .steps { left: var(--m); right: var(--m); top: auto; bottom: 30vh; bottom: 30svh; width: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .every { bottom: 8vh; bottom: 8svh; }
   .wstage { grid-template-columns: 1fr; justify-items: center; }
-  .globe { width: min(74vw, 52vh); order: -1; }
+  .globe { width: min(74vw, 52vh); width: min(74vw, 52svh); order: -1; }
   .flank { grid-template-columns: repeat(3, auto); justify-content: center; column-gap: 26px; }
   .flank.l, .flank.r { text-align: center; } .flank.l li, .flank.r li { margin: 0; }
-  .flank.r { margin-top: -1vh; grid-template-columns: repeat(4, auto); }
+  .flank.r { margin-top: -1vh; margin-top: -1svh; grid-template-columns: repeat(4, auto); }
   .flank li { font-size: clamp(20px, 3.4vw, 32px); }
   .gcard { width: clamp(120px, 17.6vw, 210px); }
   .gc .body { padding: 16% 10% 10%; }
@@ -470,15 +472,15 @@ footer a:hover { color: #fff; }
 @media (max-width: 1100px) and (orientation: portrait) {
   .hand { flex-wrap: wrap; gap: 18px; }
   .gcard { width: clamp(150px, 28vw, 240px); }
-  .flush { padding-top: 9vh; }
+  .flush { padding-top: 9vh; padding-top: 9svh; }
 }
 /* ---------------- phone ---------------- */
 @media (max-width: 700px) {
   body { font-size: 16px; }
   .cname { font-size: 15px; }
   h1 { font-size: clamp(60px, 19vw, 96px); }
-  .hero .words { bottom: 7vh; }
-  .hint { top: auto; bottom: calc(7vh + 300px); right: auto; left: var(--m); }
+  .hero .words { bottom: 7vh; bottom: 7svh; }
+  .hint { top: auto; bottom: calc(7vh + 300px); bottom: calc(7svh + 300px); right: auto; left: var(--m); }
   .giant { font-size: clamp(25px, 7.4vw, 40px); }
   .giant .ln:first-child { font-size: 1.5em; }
   .head h2 { font-size: clamp(42px, 13vw, 66px); }
@@ -497,11 +499,11 @@ footer a:hover { color: #fff; }
   .reads b { font-size: 30px; }
   .carousel { height: 60vw; --pw: 76vw; }
   .ginfo { min-height: 240px; }
-  .steps { grid-template-columns: 1fr; bottom: 28vh; gap: 0; }
+  .steps { grid-template-columns: 1fr; bottom: 28vh; bottom: 28svh; gap: 0; }
   .steps li { padding: 8px 0; flex-direction: row; align-items: baseline; gap: 12px; }
   .steps b { font-size: 30px; min-width: 2.2em; }
   .steps span { font-size: 12.5px; }
-  .every { font-size: 44px; bottom: 6vh; }
+  .every { font-size: 44px; bottom: 6vh; bottom: 6svh; }
   .ringbox { width: 86vw; }
   .stations li { font-size: 10px; }
   .core h3 { font-size: 40px; }
@@ -524,7 +526,7 @@ footer a:hover { color: #fff; }
 
 /* ---------------- additions: the deck, the number's pin, what comes next, the surface ---------------- */
 .sea .rays { position: absolute; inset: 0; transform-origin: 50% 0; will-change: transform, opacity; }
-.sea .surf { position: absolute; left: 0; right: 0; top: 0; height: 46vh; opacity: 0; will-change: opacity;
+.sea .surf { position: absolute; left: 0; right: 0; top: 0; height: 46vh; height: 46svh; opacity: 0; will-change: opacity;
   background: radial-gradient(90% 60% at 50% 0%, rgb(220 242 255 / .55), rgb(140 205 255 / .18) 40%, transparent 72%), linear-gradient(rgb(235 248 255 / .5), transparent 6%); }
 .deck { position: relative; width: clamp(56px, 4.6vw, 74px); aspect-ratio: 5 / 7; flex: none; opacity: 0; margin-right: clamp(4px, 1vw, 16px); }
 .deck i { position: absolute; inset: 0; border-radius: 6px; transform: translate(calc(var(--k) * 1.5px), calc(var(--k) * -2px));
@@ -534,16 +536,16 @@ footer a:hover { color: #fff; }
 .deck i:nth-child(5)::after { content: "♠"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; color: rgb(210 238 255 / .3); }
 .pc.big { animation-name: dealfrom; }
 @keyframes dealfrom { from { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotateY(-180deg) scale(.45); opacity: .3; } }
-.number { height: 230vh; padding: 0; min-height: 0; overflow: visible; }
-.number .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; padding: 12vh var(--m) 0; }
+.number { height: 230vh; height: 230svh; padding: 0; min-height: 0; overflow: visible; }
+.number .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 12vh var(--m) 0; padding: 12svh var(--m) 0; }
 .next { position: relative; justify-content: center; }
-.next > .slate { position: relative; z-index: 1; margin-bottom: 4vh; }
-.next .goals { position: relative; margin: 0; display: grid; gap: 4.5vh; font: 900 clamp(46px, 6.9vw, 124px)/.9 var(--post); text-transform: uppercase; color: transparent; max-width: 15em; }
+.next > .slate { position: relative; z-index: 1; margin-bottom: 4vh; margin-bottom: 4svh; }
+.next .goals { position: relative; margin: 0; display: grid; gap: 4.5vh; gap: 4.5svh; font: 900 clamp(46px, 6.9vw, 124px)/.9 var(--post); text-transform: uppercase; color: transparent; max-width: 15em; }
 .next .goals .g { display: block; }
 .next .nblocks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .games .carousel { will-change: transform, opacity; }
 @media (min-width: 701px) and (max-aspect-ratio: 1/1) { .next .goals { font-size: 9.6vw; } }
-@media (max-width: 700px) { .next .goals { font-size: clamp(40px, 12.4vw, 60px); gap: 4vh; } .deck { width: 48px; } }
+@media (max-width: 700px) { .next .goals { font-size: clamp(40px, 12.4vw, 60px); gap: 4vh; gap: 4svh; } .deck { width: 48px; } }
 @media (prefers-reduced-motion: reduce) { .deck { opacity: 1; } }
 
 
@@ -561,7 +563,7 @@ footer a:hover { color: #fff; }
 .who { justify-content: center; }
 .who .giant { font-size: clamp(64px, 12.4vw, 236px); line-height: .84; max-width: none; text-wrap: balance; }
 .who .giant .ln:first-child { font-size: 1em; line-height: .84; }
-.who .aside { align-self: flex-end; margin-top: 6vh; max-width: 46ch; font: 400 clamp(17px, 1.4vw, 20px)/1.5 var(--body); color: var(--soft); }
+.who .aside { align-self: flex-end; margin-top: 6vh; margin-top: 6svh; max-width: 46ch; font: 400 clamp(17px, 1.4vw, 20px)/1.5 var(--body); color: var(--soft); }
 /* words made of blocks: a cream face crossed by the joints of the cube's grid */
 .bh, .every span, h2.giant .ln { color: transparent; -webkit-background-clip: text; background-clip: text;
   background-image: repeating-linear-gradient(90deg, transparent 0 calc(.08em - 1.2px), rgb(3 14 30 / .62) calc(.08em - 1.2px) .08em), repeating-linear-gradient(180deg, transparent 0 calc(.08em - 1.2px), rgb(3 14 30 / .62) calc(.08em - 1.2px) .08em), linear-gradient(#f2f6f9, #f2f6f9); }
@@ -617,9 +619,9 @@ footer a:hover { color: #fff; }
 h2.giant .ln.ol, .every .ol, .drop .ol, .head h2 .ol { color: transparent; -webkit-text-fill-color: transparent; background: none; -webkit-text-stroke: max(1.2px, .012em) rgb(var(--ac)); }
 h2.giant .ln.bh { background: none; }
 @media (max-width: 700px) {
-  .next .goals { font-size: clamp(44px, 17.5vw, 84px); gap: 3vh; }
+  .next .goals { font-size: clamp(44px, 17.5vw, 84px); gap: 3vh; gap: 3svh; }
   .pct { font-size: 62px; }
-  .ringbox { width: 62vw; margin: 4vh auto; }
+  .ringbox { width: 62vw; margin: 4vh auto; margin: 4svh auto; }
   .stations li { font-size: 9px; letter-spacing: .08em; }
   .stations li b { margin-right: 4px; }
 }
@@ -639,25 +641,25 @@ html, body { overflow-x: clip; } .place { overflow-x: clip; }
 .deal:not(.dealt) .pct, .deal:not(.dealt) .bar, .deal:not(.dealt) .note, .deal:not(.dealt) .last, .deal:not(.dealt) .reads { opacity: 0; }
 .deal .pct, .deal .bar, .deal .note, .deal .last, .deal .reads { transition: opacity .4s; }
 /* what comes next: giant goals that fill the screen */
-.next { padding-top: 5vh; padding-bottom: 5vh; }
-.next > .slate { margin-bottom: 2.4vh; }
-.next .goals { font-size: min(9.8vw, 15.5vh); line-height: .84; gap: 2.2vh; max-width: none; }
+.next { padding-top: 5vh; padding-top: 5svh; padding-bottom: 5vh; padding-bottom: 5svh; }
+.next > .slate { margin-bottom: 2.4vh; margin-bottom: 2.4svh; }
+.next .goals { font-size: min(9.8vw, 15.5vh); font-size: min(9.8vw, 15.5svh); line-height: .84; gap: 2.2vh; gap: 2.2svh; max-width: none; }
 @media (min-width: 701px) and (max-aspect-ratio: 1/1) { .next .goals { font-size: 11.5vw; } }
-@media (max-width: 700px) { .next .goals { font-size: clamp(44px, 17.5vw, 84px); gap: 2.4vh; } }
+@media (max-width: 700px) { .next .goals { font-size: clamp(44px, 17.5vw, 84px); gap: 2.4vh; gap: 2.4svh; } }
 .next .goals .g { font-size: 1em; line-height: inherit; }
 /* glass: no web of lines inside; the dark water shows through, a little displaced (shifted light bands, deeper edges) */
 .lens, .gc .lens, .slab .lens, .card3 .lens { background-image: linear-gradient(104deg, rgb(0 8 20 / .34), rgb(40 96 150 / .12) 30%, rgb(0 8 20 / .04) 46%, rgb(60 130 190 / .1) 63%, rgb(0 8 20 / .3)); background-size: 100% 100%; background-position: 0 0; filter: none; opacity: 1; }
 @media (min-width: 701px) and (max-aspect-ratio: 1/1) { .next .goals { font-size: 13.5vw; } }
-.next { min-height: 112vh; }
-.next { min-height: 112vh; padding-top: 12vh; padding-bottom: 4vh; }
-.next .goals { font-size: min(9.8vw, 15.3vh); line-height: .9; gap: 2vh; }
+.next { min-height: 112vh; min-height: 112svh; }
+.next { min-height: 112vh; min-height: 112svh; padding-top: 12vh; padding-top: 12svh; padding-bottom: 4vh; padding-bottom: 4svh; }
+.next .goals { font-size: min(9.8vw, 15.3vh); font-size: min(9.8vw, 15.3svh); line-height: .9; gap: 2vh; gap: 2svh; }
 .next .goals .g { line-height: .9; }
-.next { min-height: 100vh; padding-top: 7.4vh; padding-bottom: 2vh; justify-content: flex-start; }
-.next > .slate { margin-bottom: 1.4vh; }
-@media (max-width: 1100px) { .next { justify-content: center; padding-top: 8vh; } }
+.next { min-height: 100vh; min-height: 100svh; padding-top: 7.4vh; padding-top: 7.4svh; padding-bottom: 2vh; padding-bottom: 2svh; justify-content: flex-start; }
+.next > .slate { margin-bottom: 1.4vh; margin-bottom: 1.4svh; }
+@media (max-width: 1100px) { .next { justify-content: center; padding-top: 8vh; padding-top: 8svh; } }
 @media (min-width: 701px) and (max-aspect-ratio: 1/1) { .next .goals { font-size: 13.5vw; } }
-@media (max-width: 700px) { .next .goals { font-size: clamp(44px, 18vw, 84px); gap: 2.4vh; } }
-@media (max-width: 700px) { .next { justify-content: flex-start; padding-top: 9vh; } .next .goals { font-size: clamp(44px, 17vw, 84px); gap: 2vh; } }
+@media (max-width: 700px) { .next .goals { font-size: clamp(44px, 18vw, 84px); gap: 2.4vh; gap: 2.4svh; } }
+@media (max-width: 700px) { .next { justify-content: flex-start; padding-top: 9vh; padding-top: 9svh; } .next .goals { font-size: clamp(44px, 17vw, 84px); gap: 2vh; gap: 2svh; } }
 
 /* =====================================================================================================
    ROUND 18: depth, the dive light, the instrument, glass that bends, and a strict clean pass
@@ -722,7 +724,7 @@ body.opening .lamp, body.lightend .lamp { opacity: 0; }
 
 /* the instrument: a hairline scale down the right edge, a tick and a glass fish for each place, and the depth */
 .dial { position: fixed; z-index: 26; right: 0; top: 0; bottom: 0; width: var(--lane); pointer-events: none; transition: opacity .6s; }
-.dial ol { position: absolute; right: 16px; top: 15vh; bottom: 15vh; width: 1px; display: flex; flex-direction: column; justify-content: space-between; background: rgb(190 225 255 / .22); }
+.dial ol { position: absolute; right: 16px; top: 15vh; top: 15svh; bottom: 15vh; bottom: 15svh; width: 1px; display: flex; flex-direction: column; justify-content: space-between; background: rgb(190 225 255 / .22); }
 .dial li { position: relative; height: 0; }
 .dial button { all: unset; box-sizing: border-box; position: absolute; right: -16px; top: -12px; height: 24px; width: 64px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding-right: 4px; cursor: pointer; pointer-events: auto; color: rgb(190 230 255 / .7); }
 .dial .tk { position: absolute; right: 16px; top: 12px; width: 8px; height: 1px; background: rgb(190 225 255 / .55); transition: width .3s var(--out), background .3s; }
@@ -736,7 +738,7 @@ body.opening .lamp, body.lightend .lamp { opacity: 0; }
 .dial button:focus-visible { outline: 1px solid rgb(var(--ac)); outline-offset: 2px; }
 .dial li.on .tk { width: 20px; background: rgb(var(--ac)); }
 .dial li.on .fi { color: rgb(var(--ac)); }
-.dial .depth { position: absolute; right: 40px; top: 15vh; margin-top: -30px; text-align: right; display: grid; gap: 2px; justify-items: end; pointer-events: none; transition: transform .5s var(--out); }
+.dial .depth { position: absolute; right: 40px; top: 15vh; top: 15svh; margin-top: -30px; text-align: right; display: grid; gap: 2px; justify-items: end; pointer-events: none; transition: transform .5s var(--out); }
 .dial .depth b { font: 600 var(--t-label)/1 var(--mono); letter-spacing: .14em; color: rgb(var(--ac)); font-variant-numeric: tabular-nums; }
 .dial .depth .slate { color: var(--dim); }
 .dial .depth { grid-template-columns: auto auto; column-gap: 4px; }
@@ -745,7 +747,7 @@ body.opening .dial, body.athero .dial { opacity: 0; }
 body.athero .dial button { pointer-events: none; }
 body.lightend .dial { color: var(--navy); }
 @media (max-width: 700px) {
-  .dial ol { right: 10px; top: 18vh; bottom: 12vh; }
+  .dial ol { right: 10px; top: 18vh; top: 18svh; bottom: 12vh; bottom: 12svh; }
   .dial button { right: -10px; width: 36px; }
   .dial .tk { right: 10px; width: 5px; } .dial li.on .tk { width: 12px; }
   .dial .fi { width: 15px; height: 8px; margin-right: 13px; }
@@ -763,14 +765,14 @@ body.lightend .dial { color: var(--navy); }
 .slab { transform: none !important; }
 
 /* mini games: one large panel in front, the other two clearly at an angle on both sides */
-.games { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; grid-template-areas: "head head" "car car" "info nav"; padding-top: 10vh; padding-bottom: 6vh; row-gap: 3vh; }
-.games .head { grid-area: head; } .carousel { grid-area: car; width: 100%; height: calc(var(--ph) + 4vh); }
+.games { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; grid-template-areas: "head head" "car car" "info nav"; padding-top: 10vh; padding-top: 10svh; padding-bottom: 6vh; padding-bottom: 6svh; row-gap: 3vh; row-gap: 3svh; }
+.games .head { grid-area: head; } .carousel { grid-area: car; width: 100%; height: calc(var(--ph) + 4vh); height: calc(var(--ph) + 4svh); }
 .ginfo { grid-area: info; min-height: 150px; } .cnav { grid-area: nav; align-self: end; }
-.carousel { --pw: min(54vw, 82vh); --ph: calc(var(--pw) * .5625); perspective: 1600px; }
+.carousel { --pw: min(54vw, 82vh); --pw: min(54vw, 82svh); --ph: calc(var(--pw) * .5625); perspective: 1600px; }
 .drum { transform: none !important; transform-style: preserve-3d; }
 .gi { display: grid; grid-template-columns: auto 1fr auto; column-gap: 28px; align-items: baseline; }
 .gi h3 { margin: 0; } .gi .slate { margin: 0; } .gi p:not(.slate) { margin: 0; max-width: 30em; grid-column: 1 / 3; margin-top: 8px; } .gi .gbtn { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
-@media (max-width: 1100px) { .carousel { --pw: min(66vw, 70vh); } }
+@media (max-width: 1100px) { .carousel { --pw: min(66vw, 70vh); --pw: min(66vw, 70svh); } }
 @media (max-width: 700px) { .games { grid-template-columns: 1fr; grid-template-areas: "head" "car" "info" "nav"; } .carousel { --pw: 68vw; } .gi { grid-template-columns: 1fr; } .gi .gbtn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 14px; } .gi p:not(.slate) { grid-column: 1; } .ginfo { min-height: 250px; } }
 .glassfront img { transform: translateX(var(--ix, 0px)) scale(1.06); }
 
@@ -779,12 +781,12 @@ body.lightend .dial { color: var(--navy); }
 @media (max-width: 700px) { .gc .body { padding: 26% 9% 9%; } .gc p { font-size: 15px !important; } }
 
 /* the team: ten names, five and five */
-.flank li { padding-top: 1.1vh; }
+.flank li { padding-top: 1.1vh; padding-top: 1.1svh; }
 @media (max-width: 700px) { .flank, .flank.r { grid-template-columns: repeat(2, auto); } }
 .slab .bendc { opacity: .3; }
 @media (max-width: 1100px) { .games .head, .ginfo, .cnav { grid-column: auto; } .carousel { grid-row: auto; grid-column: auto; grid-area: car; } .ginfo { grid-area: info; } .cnav { grid-area: nav; } .games .head { grid-area: head; } }
-.carousel { overflow: hidden; --pw: min(48vw, 70vh); }
-.games { padding-top: 9vh; padding-bottom: 4vh; row-gap: 2.4vh; }
+.carousel { overflow: hidden; --pw: min(48vw, 70vh); --pw: min(48vw, 70svh); }
+.games { padding-top: 9vh; padding-top: 9svh; padding-bottom: 4vh; padding-bottom: 4svh; row-gap: 2.4vh; row-gap: 2.4svh; }
 .cnav { align-self: start; }
 .ginfo { min-height: 120px; }
 :root { --lane: 120px; }
@@ -802,13 +804,13 @@ body.lightend .dial { color: var(--navy); }
 
 /* what comes next never rises under the wordmark: centred only while it fits */
 .next { justify-content: safe center; }
-.next .goals { font-size: min(9.4vw, 14.2vh); }
+.next .goals { font-size: min(9.4vw, 14.2vh); font-size: min(9.4vw, 14.2svh); }
 @media (max-width: 700px) { .next .goals { font-size: clamp(44px, 17.5vw, 84px); } }
-@media (min-width: 701px) and (max-aspect-ratio: 1/1) { .next .goals { font-size: min(13.5vw, 9.6vh); } }
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) { .next .goals { font-size: min(13.5vw, 9.6vh); font-size: min(13.5vw, 9.6svh); } }
 
 /* the team, ten names: five and five, two columns either side of the middle under the globe (tablet and phone); every row the same height so the sides line up */
 @media (max-width: 1100px) {
-  .wstage { grid-template-columns: 1fr 1fr; column-gap: 26px; row-gap: 3vh; justify-items: stretch; margin-bottom: 4vh; }
+  .wstage { grid-template-columns: 1fr 1fr; column-gap: 26px; row-gap: 3vh; row-gap: 3svh; justify-items: stretch; margin-bottom: 4vh; margin-bottom: 4svh; }
   .wstage .globe { grid-column: 1 / -1; justify-self: center; }
   .flank, .flank.r { grid-template-columns: 1fr; row-gap: 8px; align-self: start; margin-top: 0; }
   .flank.l { text-align: right; } .flank.r { text-align: left; }
@@ -819,30 +821,116 @@ body.lightend .dial { color: var(--navy); }
 .hand { width: 100%; }
 .gcard { flex: 0 1 auto; min-width: 0; }
 #flush { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1101px) { .number .steps { top: 31vh; } }
+@media (min-width: 1101px) { .number .steps { top: 31vh; top: 31svh; } }
 
 /* one left edge: the headings of the ring, the team and the board sit on the same left edge as every other place; the centrepieces stay centred */
 .learn .head, .team .head, .events .head { justify-self: stretch; width: 100%; text-align: left; }
 .learn .alpha, .team .wline { justify-self: start; text-align: left; }
-.ringbox { width: min(56vh, 80vw, 600px); margin: 5vh 0 3vh; }
+.ringbox { width: min(56vh, 80vw, 600px); width: min(56svh, 80vw, 600px); margin: 5vh 0 3vh; margin: 5svh 0 3svh; }
 .housing::before, .housing::after { display: none; }
-@media (max-width: 1100px) and (min-width: 701px) { .ringbox { width: min(52vh, 62vw, 600px); } }
-@media (max-width: 700px) { .ringbox { width: min(46vw, 40vh); margin: 7vh 0 5vh; } .learn { justify-items: start; } .learn .ringbox { justify-self: center; } }
-@media (max-width: 700px) { .number { height: 186vh; } }
+@media (max-width: 1100px) and (min-width: 701px) { .ringbox { width: min(52vh, 62vw, 600px); width: min(52svh, 62vw, 600px); } }
+@media (max-width: 700px) { .ringbox { width: min(46vw, 40vh); width: min(46vw, 40svh); margin: 7vh 0 5vh; margin: 7svh 0 5svh; } .learn { justify-items: start; } .learn .ringbox { justify-self: center; } }
+@media (max-width: 700px) { .number { height: 186vh; height: 186svh; } }
 
 /* the five cards sit over the lower half of the giant headline, so the glass visibly bends the letters behind it */
 @media (min-width: 1101px) {
-  #flush .head h2 { font-size: min(12vw, 21vh); line-height: .9; }
+  #flush .head h2 { font-size: min(12vw, 21vh); font-size: min(12vw, 21svh); line-height: .9; }
   #flush { grid-template-rows: auto auto; align-content: center; }
   #flush .head { position: relative; z-index: 0; }
-  #flush .hand { position: relative; z-index: 1; margin-top: calc(-4vh - min(12vw, 21vh) * .3); }
+  #flush .hand { position: relative; z-index: 1; margin-top: calc(-4vh - min(12vw, 21vh) * .3); margin-top: calc(-4svh - min(12vw, 21svh) * .3); }
 }
 /* the card is clear glass at the top, where only the rank sits, and darkens behind its words */
 .gc .body { background: linear-gradient(180deg, rgb(3 12 26 / .12), rgb(3 12 26 / .16) 38%, rgb(4 16 32 / .78) 58%, rgb(3 12 26 / .86)); }
 
+/* ================= ROUND 18b: the details pass ================= */
+:root { --label: #a3b6c8; --bevel: inset 0 1.5px 0 rgb(240 250 255 / .78), inset 1.5px 0 0 rgb(240 250 255 / .38), inset 0 -1.5px 0 rgb(0 12 30 / .75), inset -1.5px 0 0 rgb(0 12 30 / .5);
+  --frame: inset 0 0 0 7px rgb(150 210 255 / .06), inset 0 0 0 8px rgb(215 240 255 / .18); --contact: 16px 24px 44px -14px rgb(0 3 10 / .72); }
+/* 1. the cards: no frost; the glass hides the letters straight behind it and shows only the crisp refracted copy */
+.gc .body { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.gc .bend { background: linear-gradient(180deg, rgb(5 18 38 / .9), rgb(4 15 32 / .94)); }
+.gc .bendh { filter: none; text-shadow: none; }
+.gc .body { background: linear-gradient(180deg, rgb(3 12 26 / .06) 0%, rgb(3 12 26 / .1) 30%, rgb(4 16 32 / .74) 62%, rgb(3 12 26 / .86) 100%); }
+/* 2 + 5. one light, from the top left: bright bevel top and left, dark bottom and right; standing glass throws the same soft shadow down and right */
+.gc .body, .pc.big, .slab { box-shadow: var(--bevel), var(--frame); }
+.gc .thick, .slab .thick { box-shadow: inset 0 0 0 1.5px rgb(190 230 255 / .3), var(--contact); }
+.pc.big { box-shadow: var(--bevel), var(--frame), var(--contact); }
+.slab { box-shadow: var(--bevel), var(--frame), var(--contact); }
+.glassfront { box-shadow: 0 0 0 1px rgb(200 235 255 / .3), var(--contact); }
+.glassfront::before { box-shadow: var(--bevel), var(--frame), inset 0 0 50px rgb(0 20 50 / .35); }
+.card3 .cback, .card3 .cface { box-shadow: var(--bevel), inset 0 0 0 14px rgb(150 210 255 / .05), inset 0 0 0 15px rgb(225 245 255 / .26); }
+/* 3. the marks are sand-blasted into the glass: matte, with a fine shade on their lower right */
+.gc .ix, .pc { color: rgb(226 238 248 / .8); text-shadow: 1px 1px 0 rgb(0 10 24 / .55); }
+.pc.red { color: rgb(255 160 144 / .82); }
+/* 4. a faint slow band of light down each pane, every nine seconds, out of step */
+.spec::after, .pc.big::after { content: ""; position: absolute; left: -10%; right: -10%; top: -30%; height: 30%; width: auto; bottom: auto; pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(255 255 255 / .08) 50%, rgb(255 255 255 / 0)); transform: none; opacity: 0;
+  animation: band 9s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: calc(var(--bd, 0) * -1s); }
+@keyframes band { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: 1; } 52% { opacity: 1; } 60% { transform: translateY(440%); opacity: 0; } 100% { transform: translateY(440%); opacity: 0; } }
+.gcard:nth-child(2) { --bd: 1.9; } .gcard:nth-child(3) { --bd: 3.7; } .gcard:nth-child(4) { --bd: 5.3; } .gcard:nth-child(5) { --bd: 7.1; }
+.panel[data-k="1"] { --bd: 2.6; } .panel[data-k="2"] { --bd: 5.8; } .slab { --bd: 4.4; } .pc.big:nth-child(2) { --bd: 3.1; }
+@media (prefers-reduced-motion: reduce) { .spec::after, .pc.big::after { animation: none; opacity: 0; } }
+/* 11. every number that changes keeps its width */
+.pct, .pct b, .reads b, .note, .last, .count, .dial .depth b, .steps b, .rh, .re, .slab .reads b { font-variant-numeric: tabular-nums lining-nums; }
+/* 12. phones with a notch or a home bar */
+.corner { left: max(var(--m), env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); }
+.dial { right: env(safe-area-inset-right); }
+.dial ol { bottom: calc(15vh + env(safe-area-inset-bottom)); bottom: calc(15svh + env(safe-area-inset-bottom)); }
+@media (max-width: 700px) { .dial ol { bottom: calc(12vh + env(safe-area-inset-bottom)); bottom: calc(12svh + env(safe-area-inset-bottom)); } }
+.chat { bottom: calc(5vh + env(safe-area-inset-bottom)); bottom: calc(5svh + env(safe-area-inset-bottom)); }
+footer { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+/* 13. exponents to the cap height */
+.steps sup, .every sup { vertical-align: .72em; }
+/* 14. labels: one size, one tracking; the place's own label in its accent, every other label pale blue-grey */
+.slate, .tag, .note, .pct em, .stations li, .flank small, .slab .reads span, .count, .chat, footer, .last, .lt, .vs2, .step-l, .dial .nm, .dial .depth .slate { letter-spacing: .14em !important; }
+.gi .slate, .core .slate, .slab .reads .slate, .slab .reads span, .note, .pct em, .count, .last, .lt, .vs2, .step-l, .stations li, .flank small, .dial .depth .slate, .tags .tag b { color: var(--label) !important; }
+.place > .slate, .place .head > .slate, .pin > .head > .slate, .next > .slate, .hero .slate.over { color: rgb(var(--ac)) !important; }
+/* 15. body text: at most 46 characters a line, no word alone on a last line */
+.aside, .line, .alpha, .wline, .dfoot p, .gi p:not(.slate), .core p:not(.slate), .gc p, .slab .calc, .end .line, .steps span, .games .head .line, .enote { max-width: 46ch; text-wrap: pretty; }
+/* 16. one arrow: the body face at its regular weight, sitting on the x-height */
+.ar { font-family: var(--body) !important; font-weight: 400 !important; font-style: normal; display: inline-block; line-height: 1; transform: translateY(-.06em); letter-spacing: 0; }
+/* 20. every control: hover, press, and the same keyboard focus */
+.gbtn:active, .apply:active, .cnav button:active, .dial button:active, .again:active, .cubebtn:active, .tag:active { transform: scale(.98); }
+:focus-visible { outline: 1px solid rgb(var(--ac)); outline-offset: 3px; }
+.gbtn:focus-visible, .dial button:focus-visible, .apply:focus-visible, .cubebtn:focus-visible, .tag:focus-visible, .chat:focus-visible, footer a:focus-visible, .work:focus-visible { outline: 1px solid rgb(var(--ac)); outline-offset: 3px; }
+.chat, footer a, .slate.work { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .32s var(--out), color .2s; }
+.chat:hover, footer a:hover, .slate.work:hover, .chat:focus-visible, footer a:focus-visible, .slate.work:focus-visible { background-size: 100% 1px; }
+.chat { border-bottom-color: transparent !important; background-size: 100% 1px; background-image: linear-gradient(rgb(220 240 255 / .35), rgb(220 240 255 / .35)), linear-gradient(currentColor, currentColor); background-size: 100% 1px, 0 1px; background-position: 0 100%, 0 100%; background-repeat: no-repeat; }
+.chat:hover, .chat:focus-visible { background-size: 100% 1px, 100% 1px; }
+/* 25. "to win or tie" on one line under the number */
+.pct { display: grid; grid-template-columns: max-content max-content; justify-content: start; align-items: start; }
+.pct em { grid-column: 1 / -1; margin: .5em 0 0 !important; white-space: nowrap; display: block !important; line-height: 1; }
+/* 26. the stations: legible as they arrive, and at full strength early */
+.steps li { opacity: .42; text-shadow: 0 0 14px rgb(2 6 16 / .9), 0 0 3px rgb(2 6 16 / .8); }
+.steps li.on { opacity: 1; }
+/* 28. the closing line under the board is body text */
+.events .enote { font-family: var(--body) !important; font-size: var(--t-body) !important; font-weight: 400; letter-spacing: 0 !important; text-transform: none; color: var(--soft); text-align: center; }
+/* 30 + 31. the skip link and the no-script message */
+.skip { position: fixed; z-index: 100; left: 12px; top: 12px; padding: 10px 14px; background: #eef3f7; color: var(--navy); font: 600 var(--t-label)/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.nojs { display: none; position: relative; z-index: 50; margin: 0; padding: 12px var(--m); background: #eef3f7; color: var(--navy); font: 400 var(--t-body)/1.4 var(--body); }
+main:focus { outline: none; }
+/* 9. the depth rolls: each digit is a column that slides to its next value */
+.dial .depth b { display: inline-flex; height: 1em; line-height: 1; overflow: hidden; }
+.dial .depth .dg { display: block; width: .62em; height: 1em; overflow: hidden; text-align: center; }
+.dial .depth .dg i { display: block; font-style: normal; line-height: 1; transition: transform .5s var(--out); }
+@media (max-width: 700px) { .dial .depth b { writing-mode: horizontal-tb; transform: rotate(90deg); transform-origin: 50% 50%; margin: 1.2em -1.2em; } }
+/* 10. one marker for the current place, sliding between the ticks */
+.dial .mk { position: absolute; right: 0; top: 0; width: 20px; height: 1px; background: rgb(var(--ac)); pointer-events: none; }
+.dial li.on .tk { width: 8px; }
+@media (max-width: 700px) { .dial .mk { width: 12px; } .dial li.on .tk { width: 5px; } }
+@media (prefers-reduced-motion: reduce) { .dial .depth .dg i { transition: none; } }
+
+/* 18b: on a phone the card copy fits inside its pane, clear of the rank mark */
+@media (max-width: 700px) { .gc .body { padding: 26% 9% 6%; } .gc p { font-size: clamp(13px, 3.6vw, 14px) !important; line-height: 1.34; } .gc h3 { margin-bottom: 6px; } }
+@media (max-width: 400px) { .gcard { aspect-ratio: 5 / 7.8; } }
+@media (max-width: 370px) { .gcard { aspect-ratio: 5 / 8.4; } }
+
 </style>
+<noscript><style>body.opening .plate, body.opening .corner, body.opening .hero .over, body.opening .hero .cta, body.opening h1, .bh, .place, .deal .pct, .deal .reads, .every { opacity: 1 !important; } .card3, #fx, .dial, .lamp { display: none !important; } .nojs { display: block; }</style></noscript>
 </head>
 <body class="opening">
+<a class="skip" href="#content">Skip to content</a>
+<noscript><p class="nojs">This page moves with JavaScript. Everything it says is still here as text below.</p></noscript>
 <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.className = 'calm'</script>
 
 <!-- the sea: one drawn deep sea behind the whole page -->
@@ -858,7 +946,7 @@ body.lightend .dial { color: var(--navy); }
 <!-- the school of glass fish (drawn), the blocks (drawn), the tags of the fish that carry a place -->
 <canvas id="schoolb" aria-hidden="true"></canvas><canvas id="school" aria-hidden="true"></canvas>
 <div class="picker" id="picker" hidden></div>
-<nav class="tags" id="tags" aria-label="Places on this page"></nav>
+<nav class="tags" id="tags" aria-label="Places beside the school"></nav>
 
 <header class="corner">
   <button class="cubebtn" id="cubebtn" aria-label="Open the school to pick a place" aria-expanded="false"><canvas id="cubecv" width="96" height="96"></canvas><noscript><img class="cubeimg" src="/home/voxel-cube-small.webp" alt="" width="48" height="48"></noscript></button>
@@ -868,8 +956,8 @@ body.lightend .dial { color: var(--navy); }
 
 <div class="card3" id="card3" aria-hidden="true"><i class="cshadow"></i><div class="flipper"><i class="cedge e3"></i><i class="cedge e2"></i><i class="cedge e1"></i><div class="cback"><i class="lens"></i><i class="etch"></i><i class="emb"></i><i class="streak"></i></div><div class="cface"><i class="lens"></i><i class="streak"></i></div></div></div>
 
-<main>
-  <section class="place hero" id="top" data-place="0">
+<main id="content" tabindex="-1">
+  <section class="place hero" id="top" aria-labelledby="title" data-place="0">
     <div class="words">
       <p class="slate over">Cornell Computational Game Society</p>
       <h1 id="title"><span class="t1">We build</span> <span class="t2">game AI.</span></h1>
@@ -878,14 +966,14 @@ body.lightend .dial { color: var(--navy); }
     <p class="slate hint" id="hint">Reach into the school</p>
   </section>
 
-  <section class="place who" id="who" data-place="1">
+  <section class="place who" id="who" aria-labelledby="h-who" data-place="1">
     <p class="slate">Who we are</p>
-    <h2 class="giant"><span class="ln bh">We’re a student club</span> <span class="ln ol">at Cornell.</span></h2>
+    <h2 id="h-who" class="giant"><span class="ln bh">We’re a student club</span> <span class="ln ol">at Cornell.</span></h2>
     <p class="aside">Like the blocks in our logo, every project snaps onto the last one. We’ve made mini games and a poker calculator, and now we’re training a Guandan AI.</p>
   </section>
 
-  <section class="place flush" id="flush" data-place="2">
-    <div class="head"><p class="slate">Five things we do</p><h2 class="bh">Our royal flush.</h2></div>
+  <section class="place flush" id="flush" aria-labelledby="h-flush" data-place="2">
+    <div class="head"><p class="slate">Five things we do</p><h2 id="h-flush" class="bh">Our royal flush.</h2></div>
     <div class="hand" id="hand">
       <article class="gcard" style="--i:0"><div class="gc"><i class="thick"></i><div class="body"><i class="lens"></i><span class="ix">A<i>♠</i></span><h3>Guandan AI</h3><p>Four bots play Guandan against each other and learn from every hand.</p></div><i class="spec"></i></div></article>
       <article class="gcard" style="--i:1"><div class="gc"><i class="thick"></i><div class="body"><i class="lens"></i><span class="ix">K<i>♠</i></span><h3>Poker odds</h3><p>Our hold’em calculator deals 20,000 hands to find your odds.</p></div><i class="spec"></i></div></article>
@@ -895,11 +983,11 @@ body.lightend .dial { color: var(--navy); }
     </div>
   </section>
 
-  <section class="place deal" id="deal" data-place="3">
+  <section class="place deal" id="deal" aria-labelledby="h-deal" data-place="3">
     <div class="scene" aria-hidden="true"><img data-src="/home/scene/work.jpg" alt="" decoding="async"></div>
     <div class="dwrap">
-      <div class="head"><p class="slate">Try it</p><h2 class="bh">Deal a hand.</h2></div>
-      <div class="trio"><div class="deck" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="hole" aria-live="polite"></div><p class="pct"><b>0.0</b><span>%</span><em>to win<br>or tie</em></p></div>
+      <div class="head"><p class="slate">Try it</p><h2 id="h-deal" class="bh">Deal a hand.</h2></div>
+      <div class="trio"><div class="deck" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="hole" aria-live="polite"></div><p class="pct"><b>0.0</b><span>%</span><em>to win or tie</em></p></div>
       <div class="bar"><i></i></div>
       <p class="note">&nbsp;</p>
       <div class="last"></div>
@@ -916,14 +1004,14 @@ body.lightend .dial { color: var(--navy); }
       equity: (win + tie / 2) / n, last }</span></code></pre>
         <div class="reads"><p><b class="rh">0</b><span class="slate">hands dealt</span></p><p><b class="re">0.0%</b><span class="slate">to win or tie</span></p></div>
         <p class="calc">A Monte Carlo equity calculator for Texas hold’em.</p>
-        <a class="slate work" href="/work/" target="_blank" rel="noopener">Our work →</a>
+        <a class="slate work" href="/work/" target="_blank" rel="noopener">Our work <span class="ar" aria-hidden="true">→</span></a>
         <i class="spec"></i>
       </figure>
     </div>
   </section>
 
-  <section class="place games" id="games" data-place="4">
-    <div class="head"><p class="slate">Made by us</p><h2 class="bh">Mini games</h2><p class="line">Strategy, craft, and puzzles. Play on your computer or phone.</p></div>
+  <section class="place games" id="games" aria-labelledby="h-games" data-place="4">
+    <div class="head"><p class="slate">Made by us</p><h2 id="h-games" class="bh">Mini games</h2><p class="line">Strategy, craft, and puzzles. Play on your computer or phone.</p></div>
     <div class="carousel" id="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our three mini games. Drag, or use the arrow keys, to turn it.">
       <div class="drum">
         <figure class="panel" data-k="0"><div class="glassfront"><img data-src="/home/play/ink.jpg" alt="Ink Maze: a wooden board where a blue ball has inked a path across the floor blocks" decoding="async"><i class="spec"></i></div></figure>
@@ -936,12 +1024,12 @@ body.lightend .dial { color: var(--navy); }
       <div class="gi" data-k="1"><h3>Forge or Fold</h3><p class="slate">3D · Push your luck</p><p>Ten days. A hot blade. One more hit?</p><a class="gbtn solid" href="/minigames/forgeOrFold/" target="_blank" rel="noopener">Play</a></div>
       <div class="gi" data-k="2"><h3>Carrot Defense 3D</h3><p class="slate">3D · Tower defense</p><p>24 landscapes, 20 plant families, five guardian challenges.</p><a class="gbtn solid" href="/minigames/carrotDefense/" target="_blank" rel="noopener">Play</a></div>
     </div>
-    <div class="cnav"><button class="gbtn sq" data-d="-1" aria-label="Previous game">←</button><span class="slate count">01 / 03</span><button class="gbtn sq" data-d="1" aria-label="Next game">→</button></div>
+    <div class="cnav"><button class="gbtn sq" data-d="-1" aria-label="Previous game"><span class="ar" aria-hidden="true">←</span></button><span class="slate count">01 / 03</span><button class="gbtn sq" data-d="1" aria-label="Next game"><span class="ar" aria-hidden="true">→</span></button></div>
   </section>
 
-  <section class="place number" id="number" data-place="5"><div class="pin">
+  <section class="place number" id="number" aria-labelledby="h-number" data-place="5"><div class="pin">
     <canvas class="zoom" aria-hidden="true"></canvas>
-    <div class="head"><p class="slate">Guandan</p><h2><span class="bh">More deals</span> <span class="ol">than stars.</span></h2></div>
+    <div class="head"><p class="slate">Guandan</p><h2 id="h-number"><span class="bh">More deals</span> <span class="ol">than stars.</span></h2></div>
     <ol class="steps" aria-label="Zooming out">
       <li data-s="1"><b>10<sup>22</sup></b><span>About 10<sup>22</sup> to 10<sup>24</sup> stars in the observable universe.</span></li>
       <li data-s="2"><b>10<sup>24</sup></b><span>Stars in the observable universe, at the high end of the estimate.</span></li>
@@ -950,8 +1038,8 @@ body.lightend .dial { color: var(--navy); }
     <p class="every"><span class="sd">10<sup>21</sup> possible deals</span> <span class="ol">for every star.</span></p>
   </div></section>
 
-  <section class="place learn" id="learn" data-place="6">
-    <div class="head"><p class="slate">Self-play</p><h2 class="bh">How our AI learns.</h2></div>
+  <section class="place learn" id="learn" aria-labelledby="h-learn" data-place="6">
+    <div class="head"><p class="slate">Self-play</p><h2 id="h-learn" class="bh">How our AI learns.</h2></div>
     <div class="ringbox">
       <svg class="ringsvg" viewBox="-300 -300 600 600" aria-hidden="true">
         <defs>
@@ -978,14 +1066,14 @@ body.lightend .dial { color: var(--navy); }
     <p class="alpha">DeepMind’s AlphaGo beat Lee Sedol in 2016, and it got that strong partly by playing against itself. We train our card game AIs the same way.</p>
   </section>
 
-  <section class="place next" id="next" data-place="7">
+  <section class="place next" id="next" aria-labelledby="h-next" data-place="7">
     <p class="slate">Next</p>
-    <h2 class="goals" aria-label="What comes next: Finish training our Guandan AI. Build an AI that solves Ink Maze. Let anyone play against our bots."><span class="g">Finish training our Guandan AI.</span> <span class="g">Build an AI that solves Ink Maze.</span> <span class="g">Let anyone play against our bots.</span></h2>
+    <h2 id="h-next" class="goals" aria-label="What comes next: Finish training our Guandan AI. Build an AI that solves Ink Maze. Let anyone play against our bots."><span class="g">Finish training our Guandan AI.</span> <span class="g">Build an AI that solves Ink Maze.</span> <span class="g">Let anyone play against our bots.</span></h2>
     <canvas class="nblocks" aria-hidden="true"></canvas>
   </section>
 
-  <section class="place team" id="team" data-place="8">
-    <div class="head"><p class="slate">Our team</p><h2 class="bh">One table, a lot of hometowns.</h2></div>
+  <section class="place team" id="team" aria-labelledby="h-team" data-place="8">
+    <div class="head"><p class="slate">Our team</p><h2 id="h-team" class="bh">One table, a lot of hometowns.</h2></div>
     <div class="wstage">
       <ul class="flank l"><li style="--k:0"><small>President</small>Elsie Lu</li><li style="--k:1"><small>Recruitment chair</small>Evan Jiang</li><li style="--k:2">Yicheng</li><li style="--k:3">Michael</li><li style="--k:4">Henrique</li></ul>
       <div class="globe" id="globe" role="img" aria-label="The club’s globe: a glass fish at each of its 144 points, each joined to its nearest three by a line of light, with the club’s cube at the centre. Drag to turn it."><canvas id="gback"></canvas><canvas id="gcube"></canvas><canvas id="gfront"></canvas></div>
@@ -994,20 +1082,20 @@ body.lightend .dial { color: var(--navy); }
     <p class="wline">Our members grew up all over this globe, and every hometown has its own card game. Teach us yours.</p>
   </section>
 
-  <section class="place events" id="events" data-place="9">
-    <div class="head"><p class="slate">Events · Club meetings</p><h2 class="bh">We meet, play, and build.</h2></div>
+  <section class="place events" id="events" aria-labelledby="h-events" data-place="9">
+    <div class="head"><p class="slate">Events · Club meetings</p><h2 id="h-events" class="bh">We meet, play, and build.</h2></div>
     <div class="housing"><i class="bolt b1"></i><i class="bolt b2"></i><i class="bolt b3"></i><i class="bolt b4"></i>
       <div class="board" role="img" aria-label="Club meetings. Time to be announced. We play our games, test our bots, and hang out."><canvas aria-hidden="true"></canvas><i class="pane"></i><i class="spec"></i></div></div>
     <p class="enote">Times go up here once they are set.</p>
   </section>
 
-  <section class="place end" id="end" data-place="10"><div class="pin">
-    <div class="head"><h2 class="drop"><span class="bh">Drop</span> <span class="ol">in.</span></h2><p class="line">We take new members every semester. Any major, no experience needed, just drop in like the ice.</p></div>
-    <a class="apply" id="apply" href="/join/" target="_blank" rel="noopener"><i class="rim"></i><i class="spec"></i><span class="lab">Apply to CGS</span><span class="arr" aria-hidden="true">→</span></a>
+  <section class="place end" id="end" aria-labelledby="h-end" data-place="10"><div class="pin">
+    <div class="head"><h2 id="h-end" class="drop"><span class="bh">Drop</span> <span class="ol">in.</span></h2><p class="line">We take new members every semester. Any major, no experience needed, just drop in like the ice.</p></div>
+    <a class="apply" id="apply" href="/join/" target="_blank" rel="noopener"><i class="rim"></i><i class="spec"></i><span class="lab">Apply to CGS</span><span class="arr ar" aria-hidden="true">→</span></a>
     <a class="chat" href="/contact/" target="_blank" rel="noopener">Book a coffee chat</a>
   </div></section>
 </main>
-<footer><span>Cornell Computational Game Society. A registered student organization at Cornell University.</span><span><a href="mailto:recruitment@cornellcgs.org">recruitment@cornellcgs.org</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></footer>
+<footer><span>Cornell Computational Game Society. A registered student organization at Cornell University.</span><span><a href="mailto:recruitment@cornellcgs.org">recruitment@cornellcgs.org</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></span></footer>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
 // poker-a/equity.js: a faithful port of /cornellcgs-cinema/src/solver/equity.ts (best7, potEquity,
@@ -1170,6 +1258,8 @@ const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 const easeOut = (t) => 1 - (1 - t) ** 3
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const touch = matchMedia('(hover: none)').matches
+const SPRING = { firm: [420, 40], soft: [60, 14] }
+const spring = (o, target, dt, kind = 'firm') => { const [k, c] = SPRING[kind]; let t = dt; while (t > 0) { const h = Math.min(t, 1 / 120); o.v += ((target - o.x) * k - o.v * c) * h; o.x += o.v * h; t -= h } return Math.abs(target - o.x) + Math.abs(o.v) > .05 }
 const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x) }
 const PLACES = [['top', 'Cornell CGS'], ['who', 'Who we are'], ['flush', 'Five things we do'], ['deal', 'Deal a hand'], ['games', 'Mini games'], ['number', 'More deals than stars'],
   ['learn', 'How our AI learns'], ['next', 'What comes next'], ['team', 'Our team'], ['events', 'Events'], ['end', 'Drop in']]
@@ -1206,7 +1296,7 @@ document.fonts && document.fonts.ready.then(() => View.measure())
 // travelling: tapping a fish moves the page there in one smooth pull (any wheel, key or touch takes over)
 const Travel = (() => { let on = false, raf = 0, dest = -1
   const listeners = []
-  function go(i) { Picker.close(); const H = View.H, y0 = scrollY, y1 = i === 0 ? 0 : Math.round(View.tops[i] + (i === 5 ? 0 : 0)), dist = Math.abs(y1 - y0)
+  function go(i, quiet) { Picker.close(); if (!quiet) Deep.mark(i); const H = View.H, y0 = scrollY, y1 = i === 0 ? 0 : Math.round(View.tops[i] + (i === 5 ? 0 : 0)), dist = Math.abs(y1 - y0)
     cancelAnimationFrame(raf); dest = i
     if (reduced || dist < 4) { scrollTo(0, y1); done(); return }
     on = true; document.body.classList.add('travel'); const dur = clamp(.75 + dist / H * .09, .8, 1.9) * 1000, t0 = performance.now()
@@ -1334,8 +1424,11 @@ const FX = (() => {
   size(); addEventListener('resize', size)
   Loop.add((now, dt) => { if (!list.length) { if (dirty) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); dirty = false } return }
     ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); dirty = true
-    for (let i = list.length - 1; i >= 0; i--) if (!list[i].draw(ctx, now, dt, W, H)) list.splice(i, 1) })
-  return { add(e) { list.push(e); return e }, get W() { return W }, get H() { return H }, clear() { list.length = 0 }, get busy() { return list.length > 0 } }
+    for (let i = list.length - 1; i >= 0; i--) if (!list[i].draw(ctx, now, dt, W, H)) list.splice(i, 1)
+    // the five cards are clear glass: no block of the effects layer may show inside one
+    if (out.holes && out.holes.length) { ctx.globalCompositeOperation = 'destination-out'; for (const r of out.holes) ctx.fillRect(r.left + 2, r.top + 2, r.width - 4, r.height - 4); ctx.globalCompositeOperation = 'source-over' } })
+  const out = { holes: null, add(e) { list.push(e); return e }, get W() { return W }, get H() { return H }, clear() { list.length = 0 }, get busy() { return list.length > 0 } }
+  return out
 })()
 
 // text into cells: each word of an element drawn where the page has it, then sampled on a grid
@@ -1487,6 +1580,8 @@ const School = (() => {
   function size() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; S = Math.min(W, H * 1.05); cv.width = cvB.width = Math.round(W * dpr); cv.height = cvB.height = Math.round(H * dpr); tagW = Math.max(...tags.map((t) => t.offsetWidth || 200)); mPx = clamp(W * .034, 18, 52) }
   const P = new Float32Array(27)
   const DOT = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(240,250,255,1)'); gr.addColorStop(.25, 'rgba(160,220,255,.5)'); gr.addColorStop(1, 'rgba(98,200,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c })()
+  const KOE = SECS.map((s) => $$('.aside, .line, .alpha, .wline, .slate, .enote', s))
+  const keepOut = (k) => KOE[k].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < H)
   const ballAt = () => (View.wide ? [W * .62, H * .42] : W > 700 ? [W * .5, H * .3] : [W * .5, H * .3])
   const reach = () => View.wide && !touch
   // where the eleven named fish go when they present themselves, and which side their tag is on
@@ -1498,7 +1593,7 @@ const School = (() => {
     return out }
   function fishDraw(f, s, fx, fy, al, now, col) {
     let zx = -f.hz, zz = f.hx; const zn = Math.hypot(zx, zz) || 1; zx /= zn; zz /= zn
-    const yx = -zz * f.hy, yy = zz * f.hx - zx * f.hz, yz = zx * f.hy, wag = Math.sin(now / 150 + f.ph) * .11
+    const sw = f.sw || 0, yx = -zz * f.hy, yy = zz * f.hx - zx * f.hz, yz = zx * f.hy, wag = Math.sin(now / (190 - 90 * sw) + f.ph) * (.04 + .16 * sw)
     for (let i = 0; i < 9; i++) { const v = V[i], vz = v[2] + (i >= 6 ? wag * (i === 8 ? .55 : 1) : 0)
       P[i * 3] = s * (v[0] * f.hx + v[1] * yx + vz * zx); P[i * 3 + 1] = s * (v[0] * f.hy + v[1] * yy); P[i * 3 + 2] = s * (v[0] * f.hz + v[1] * yz + vz * zz) }
     const X = (o) => fx + P[o * 3], Y = (o) => fy - P[o * 3 + 1]
@@ -1537,7 +1632,7 @@ const School = (() => {
     else if (mode === 'ring') { cx = lr.left + lr.width / 2; cy = lr.top + lr.height / 2; depth = lr.width / 2 * .8; sk = View.wide ? .42 : .34 }
     else if (mode === 'stars') { cx = W / 2; cy = H / 2; depth = 200; sk = .4 }
     else if (mode === 'ribbon') { cx = rr.left + rr.width / 2; cy = rr.top + rr.height / 2; depth = 160; sk = View.wide ? .36 : .3 }
-    const calm = reduced ? 0 : 1, calc = calm, early = now - t0 < 2600
+    const calm = reduced ? 0 : 1, calc = calm, early = now - t0 < 2600, KO = mode === 'ribbon' ? keepOut(at) : null, Fr = S * 1.7
     for (const f of fish) { let tx, ty, tz, hx = 1, hy = 0, hz = 0, aT = 1, dT = 0
       if (sl && f.place >= 0) { const [sx, sy] = sl[f.place]; tx = sx + Math.sin(now / 1300 + f.ph) * 3 * calm; ty = sy + Math.cos(now / 1100 + f.ph) * 2 * calm; tz = 60; hx = sl[f.place][2]; hy = 0; hz = .15 }
       else if (mode === 'ball' || mode === 'picker') { const RR = mode === 'ball' ? Rb : depth, j = 1 + .06 * Math.sin(now / 900 + f.ph) * (1.2 - Math.min(1, open)) * calm
@@ -1545,7 +1640,11 @@ const School = (() => {
         const h2 = hy * ct - hz * st; hz = hy * st + hz * ct; hy = h2 }
       else if (mode === 'corner') { const th = f.i * GOLD + now * .0007 * (1 + (f.i % 3) * .2) * calm, r = depth * (.75 + ((f.i * 37) % 10) / 22); tx = cx + Math.cos(th) * r * 1.25; ty = cy + Math.sin(th) * r * .55; tz = Math.sin(th) * 20; hx = -Math.sin(th); hy = Math.cos(th) * .3; hz = Math.cos(th); aT = 0 }
       else if (mode === 'ribbon') { const u = ((f.i / N + now * .000035 * calm) % 1), sp = W + rr.width * .2, ph = u * 6.2832 * 1.3 + now / 3200 * calm, w = (((f.i * 37) % 10) - 4.5) / 4.5
-        tx = cx - sp / 2 + u * sp; ty = cy + Math.sin(ph) * rr.height * .42 + w * Math.min(46, rr.height * .12); tz = Math.cos(ph) * depth + w * 20; hx = 1; hy = Math.cos(ph) * .5; hz = -Math.sin(ph) * .4; aT = f.i % 2 ? .9 : 0 }
+        tx = cx - sp / 2 + u * sp; ty = cy + Math.sin(ph) * rr.height * .42 + w * Math.min(46, rr.height * .12); tz = Math.cos(ph) * depth + w * 20; hx = 1; hy = Math.cos(ph) * .5; hz = -Math.sin(ph) * .4; aT = f.i % 2 ? .9 : 0
+        // where it would be drawn; inside a text block's margin, the target moves to the nearer edge above or below
+        if (KO.length) { const kq = Fr / Math.max(Fr * .012, Fr - tz), X = cx + (tx - cx) * kq; let Y = cy + (ty - cy) * kq
+          for (const r of KO) if (X > r.left - 30 && X < r.right + 30 && Y > r.top - 26 && Y < r.bottom + 26) Y = Y < (r.top + r.bottom) / 2 ? r.top - 26 : r.bottom + 26
+          ty = cy + (Y - cy) / kq } }
       else if (mode === 'ring') { const th = f.i / N * 6.2832 + now * .00022 * calm, r = depth * (1 + (((f.i * 37) % 10) - 4.5) / 60); tx = cx + Math.cos(th) * r; ty = cy + Math.sin(th) * r; tz = Math.sin(f.ph) * depth * .05; hx = -Math.sin(th); hy = -Math.cos(th); aT = .85 }
       else { const p = STARS[f.i]; tx = cx + p[0] * W * .5 + Math.sin(now / 4200 + f.ph) * 16 * calm; ty = cy + p[1] * H * .5 + Math.cos(now / 3600 + f.ph) * 12 * calm; tz = p[2] * depth + rush * rush * F * .99; hx = Math.cos(f.ph); hy = Math.sin(f.ph) * .4; dT = 1 }
       if (mode !== 'corner' && mode !== 'picker' && !(sl && f.place >= 0)) { const pd = Math.hypot(f.x - px, f.y - py); if (pd < 110 && !over) { const pu = (1 - pd / 110) * 70; tx += (f.x - px) / (pd || 1) * pu; ty += (f.y - py) / (pd || 1) * pu } }
@@ -1554,7 +1653,7 @@ const School = (() => {
       if (reduced) { f.x = tx; f.y = ty; f.z = tz; f.vx = f.vy = f.vz = 0 }
       else { f.vx += ((tx - f.x) * k - f.vx * c) * dt; f.vy += ((ty - f.y) * k - f.vy * c) * dt; f.vz += ((tz - f.z) * k - f.vz * c) * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt }
       f.a += (aT - f.a) * Math.min(1, dt * (aT ? 3 : 2.2)); f.dot += (dT - f.dot) * Math.min(1, dt * 2.5)
-      const sp = Math.hypot(f.vx, f.vy, f.vz), w = Math.min(1, sp / 160); let n = Math.hypot(hx, hy, hz) || 1; hx /= n; hy /= n; hz /= n
+      const sp = Math.hypot(f.vx, f.vy, f.vz), w = Math.min(1, sp / 70); f.sw = (f.sw || 0) + (Math.min(1, sp / 260) - (f.sw || 0)) * Math.min(1, dt * 6); let n = Math.hypot(hx, hy, hz) || 1; hx /= n; hy /= n; hz /= n
       if (Lamp.on && Lamp.moving && mode !== 'picker' && !(sl && f.place >= 0)) { const lx = Lamp.x - f.x, ly = Lamp.y - f.y, ld = Math.hypot(lx, ly) || 1; if (ld < Lamp.R * .7) { const k2 = (1 - ld / (Lamp.R * .7)) * .9; hx += lx / ld * k2; hy -= ly / ld * k2 } }
       if (w > .05) { hx += (f.vx / sp - hx) * w; hy += (-f.vy / sp - hy) * w; hz += (f.vz / sp - hz) * w; n = Math.hypot(hx, hy, hz) || 1; hx /= n; hy /= n; hz /= n }
       const hl = Math.min(1, dt * 8); f.hx += (hx - f.hx) * hl; f.hy += (hy - f.hy) * hl; f.hz += (hz - f.hz) * hl; f.d = clamp(.5 + f.z / (2 * (depth || 1))) }
@@ -1564,9 +1663,9 @@ const School = (() => {
       ctx = mode === 'ribbon' && (f.z < 0 || at === 7) ? ctxB : ctxF
       const kk = F / Math.max(F * .012, F - f.z), presented = (sl && f.place >= 0) || (mode === 'corner' && f.place >= 0)
       const s = mode === 'corner' && f.place >= 0 ? (W < 700 ? 10 : 12) : presented ? (W < 700 ? 15 : 19) : S * .047 * f.size * sk * (mode === 'ball' ? 1.15 - .2 * Math.min(1, open) : 1) * kk
-      const fx = presented ? f.x : cx + (f.x - cx) * kk, fy = presented ? f.y : cy + (f.y - cy) * kk, al = (presented ? 1 : .45 + .55 * f.d) * f.a
+      const fx = presented ? f.x : cx + (f.x - cx) * kk, fy = presented ? f.y : cy + (f.y - cy) * kk, inBall = mode === 'ball' && !presented, al = (presented ? 1 : inBall ? .22 + .78 * f.d * f.d : .45 + .55 * f.d) * f.a
       if (f.dot > .02) { const r = (1.2 + 2.2 * f.d) * 4 * Math.min(5, Math.sqrt(kk)); ctx.globalAlpha = f.dot * al * clamp((18 - kk) / 9); ctx.drawImage(DOT, fx - r, fy - r, r * 2, r * 2); ctx.globalAlpha = 1 }
-      if (f.dot < .98) fishDraw(f, s, fx, fy, al * (1 - f.dot), now, mode === 'ball' || presented && mode !== 'corner' ? null : MUTED[f.i % 5])
+      if (f.dot < .98) fishDraw(f, inBall ? s * (.72 + .5 * f.d) : s, fx, fy, al * (1 - f.dot), now, mode === 'ball' || presented && mode !== 'corner' ? null : MUTED[f.i % 5])
       f.sx = fx; f.sy = fy }
     ctxF.globalCompositeOperation = ctxB.globalCompositeOperation = 'source-over'; ctx = ctxF
     // the tags beside the presenting fish
@@ -1598,6 +1697,8 @@ const Arrive = (() => {
     else if (i === 7) { const sw = Sweep.run(); Next.build(sw) }
     else Build.run(bhs[i], { from: 'local', stagger: 160 }) }
   window.__arrived = () => [...done]
+  // a place reached without the walk there (a deep link, a restored scroll): its headline is simply there
+  const settle = (i) => { if (done.has(i)) return; done.add(i); Build.settle(bhs[i]); if (i === 7) Next.build(null) }
   Loop.add(() => { const H = View.H
     for (let i = 1; i < SECS.length; i++) { if (done.has(i)) continue
       const r = SECS[i].getBoundingClientRect(), passed = r.bottom < H * .1
@@ -1605,7 +1706,7 @@ const Arrive = (() => {
       if (passed) { done.add(i); Build.settle(bhs[i]); if (i === 7) Next.build(null); continue }
       if (r.top < H * (i === 2 ? .08 : .58) && r.bottom > H * .3) arrive(i, r.top < H * .25 && i !== 2) } })
   Travel.onArrive((d) => { for (let i = 1; i < SECS.length; i++) { if (done.has(i)) continue; const r = SECS[i].getBoundingClientRect(); if (i === d) arrive(i); else if (r.top < View.H * .58) { done.add(i); Build.settle(bhs[i]); if (i === 7) Next.build(null) } } })
-  return { done }
+  return { done, settle }
 })()
 
 // ================= 3. FIVE THINGS: five glass cards standing in the water; they turn slowly, catch the light, lean
@@ -1660,7 +1761,9 @@ const Deal = (() => {
   const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(deal, 450) } }, { threshold: .45 }); io.observe(sec)
   // big moment two: the light table, loaded when the place is near and decoded before it is shown
   new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); img.src = img.dataset.src; (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { const c = document.createElement('canvas'), w = 150, h = Math.round(w * (img.naturalHeight || 600) / (img.naturalWidth || 900)), t = document.createElement('canvas'); t.width = 450; t.height = Math.round(450 * h / w)
-      t.getContext('2d').drawImage(img, 0, 0, t.width, t.height); c.width = w; c.height = h; const g = c.getContext('2d'); g.filter = 'blur(1.5px)'; g.drawImage(t, 0, 0, w, h); img.after(c); requestAnimationFrame(() => c.classList.add('in')) }) }, { rootMargin: '120% 0px' }).observe(sec)
+      t.getContext('2d').drawImage(img, 0, 0, t.width, t.height); c.width = w; c.height = h; const g = c.getContext('2d'); g.filter = 'blur(1.5px)'; g.drawImage(t, 0, 0, w, h)
+      const big = document.createElement('canvas'); big.width = w * 4; big.height = h * 4; const bg = big.getContext('2d'); bg.imageSmoothingEnabled = true; bg.imageSmoothingQuality = 'high'; bg.drawImage(c, 0, 0, big.width, big.height)
+      img.after(big); requestAnimationFrame(() => big.classList.add('in')) }) }, { rootMargin: '120% 0px' }).observe(sec)
   window.__deal = () => ({ pct: pctEl.textContent, read: re.textContent, hands: rh.textContent, final: final && final.equity, hot: lines.findIndex((l) => l.classList.contains('hot')) })
   return { deck, sec, img }
 })()
@@ -1683,7 +1786,7 @@ const Carousel = (() => {
   const up = () => { if (!drag) return; drag = null; box.classList.remove('grab'); vel = flick; target = Math.round((ang + clamp(flick * .14, -110, 110)) / 120) * 120; idleT = performance.now() }
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up)
   Loop.add((now, dt) => { if (!vis) return
-    if (!drag) { if (!reduced && now - idleT > 7000 && !document.body.classList.contains('picking')) { idleT = now; target -= 120 } vel += ((target - ang) * 40 - vel * 11) * dt; ang += vel * dt }
+    if (!drag) { if (!reduced && now - idleT > 7000 && !document.body.classList.contains('picking')) { idleT = now; target -= 120 } const o = { x: ang, v: vel }; spring(o, target, dt, 'soft'); ang = o.x; vel = o.v }
     const pw = pwC || (pwC = panels[0].offsetWidth), sway = reduced ? 0 : Math.sin(now / 2400) * 1.5
     const a0 = ang + extra + sway
     panels.forEach((p, i) => { let o = ((i * 120 + a0) / 120) % 3; o = ((o + 4.5) % 3) - 1.5; const ao = Math.abs(o), e = Math.min(1, ao)
@@ -1726,7 +1829,7 @@ const Zoom = (() => {
   Loop.add((now, dt) => { if (!vis) return
     const q = View.q(5), enter = View.pb(4), leave = View.pb(5), Z = reduced ? 3 : Math.min(3, zOf(q)); Zs = Z
     if (!deals || deals.width !== Math.round(W)) makeDeals()
-    steps.forEach((li, i) => { li.classList.toggle('on', Z >= i + .75 || reduced); li.classList.toggle('cur', Z >= i + .75 && Z < i + 1.75) })
+    steps.forEach((li, i) => { li.classList.toggle('on', Z >= i + .35 || reduced); li.classList.toggle('cur', Z >= i + .35 && Z < i + 1.35) })
     every.classList.toggle('on', q > .84 || reduced)
     ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); const cx = W / 2, cy = H / 2, U = Math.max(W, H * 1.4) / 2, t = now / 1000
     const fade = 1 - leave * .85
@@ -1907,20 +2010,22 @@ const Board = (() => {
   const DRUM = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ', ND = DRUM.length
   let C = 0, R = 0, cw = 0, ch = 0, gx = 0, gy = 0, d = 1, cells = [], atlas = null, BW = 0, BH = 0, running = false, set = false, raf = 0
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  function makeAtlas() { const w = Math.round(cw * d), h = Math.round(ch * d), a = document.createElement('canvas'); a.width = w * ND; a.height = h; const g = a.getContext('2d'), gap = Math.max(1.5, ch * .022) * d, r = Math.max(1.5, cw * .045) * d, hh = h / 2
+  function makeAtlas() { const w = Math.round(cw * d), h = Math.round(ch * d), a = document.createElement('canvas'); a.width = w * ND; a.height = h; const g = a.getContext('2d'), gap = 1 * d, r = Math.max(1.5, cw * .045) * d, hh = h / 2
     const ink = document.createElement('canvas'); ink.width = w; ink.height = h; const ig = ink.getContext('2d'); seed = 23
     for (let k = 0; k < ND; k++) { const x0 = k * w
-      const flap = (y, hgt, top) => { const gr = g.createLinearGradient(0, y, 0, y + hgt); if (top) { gr.addColorStop(0, '#2a2c30'); gr.addColorStop(.35, '#1f2125'); gr.addColorStop(1, '#191a1e') } else { gr.addColorStop(0, '#151619'); gr.addColorStop(.6, '#18191c'); gr.addColorStop(1, '#121315') }
+      const flap = (y, hgt, top) => { const gr = g.createLinearGradient(0, y, 0, y + hgt); if (top) { gr.addColorStop(0, '#1c1e21'); gr.addColorStop(.35, '#18191c'); gr.addColorStop(1, '#141518') } else { gr.addColorStop(0, '#202226'); gr.addColorStop(.6, '#25272b'); gr.addColorStop(1, '#1d1f22') }
         g.fillStyle = gr; g.beginPath(); g.roundRect(x0, y, w, hgt, top ? [r, r, 1, 1] : [1, 1, r, r]); g.fill() }
       flap(0, hh - gap / 2, true); flap(hh + gap / 2, hh - gap / 2, false)
       ig.clearRect(0, 0, w, h); ig.fillStyle = '#ece8dc'; ig.font = `800 ${(h * .8).toFixed(1)}px "Big Shoulders Display", "Arial Narrow", sans-serif`; ig.textAlign = 'center'; ig.textBaseline = 'alphabetic'
       if (DRUM[k] !== ' ') { ig.setTransform(1.24, 0, 0, 1, -w * .12, 0); ig.fillText(DRUM[k], w / 2, h * .5 + h * .8 * .36); ig.setTransform(1, 0, 0, 1, 0, 0)
-        ig.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 26; i++) { ig.globalAlpha = .12 + rnd() * .3; ig.beginPath(); ig.arc(rnd() * w, rnd() * h, (.3 + rnd() * .9) * d, 0, 6.3); ig.fill() }
-        ig.globalAlpha = .1; ig.fillRect(0, h * (.15 + rnd() * .6), w, .7 * d); ig.globalAlpha = 1; ig.globalCompositeOperation = 'source-over' }
-      g.save(); g.beginPath(); g.rect(x0, 0, w, hh - gap / 2); g.rect(x0, hh + gap / 2, w, hh); g.clip(); g.globalAlpha = .94; g.drawImage(ink, x0, 0); g.restore(); g.globalAlpha = 1
+        ig.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 26; i++) { ig.globalAlpha = .06 + rnd() * .16; ig.beginPath(); ig.arc(rnd() * w, rnd() * h, (.3 + rnd() * .9) * d, 0, 6.3); ig.fill() }
+        ig.globalAlpha = .05; ig.fillRect(0, h * (.15 + rnd() * .6), w, .7 * d); ig.globalAlpha = 1; ig.globalCompositeOperation = 'source-over' }
+      g.save(); g.beginPath(); g.rect(x0, 0, w, h); g.clip(); g.globalAlpha = .94; g.drawImage(ink, x0, 0); g.restore(); g.globalAlpha = 1
+      // the hinge: one low-contrast hairline, so a letter's bar that sits on it (G, E, F, B, H) still reads whole
+      g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x0, hh - gap / 2, w, gap)
       let gr = g.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, 'rgba(255,255,255,.075)'); gr.addColorStop(.45, 'rgba(255,255,255,.02)'); gr.addColorStop(.46, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x0, 0, w, hh - gap / 2)
       g.fillStyle = 'rgba(255,255,255,.11)'; g.fillRect(x0 + r, 0, w - 2 * r, Math.max(1, .7 * d)); g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(x0 + 1, hh + gap / 2, w - 2, Math.max(1, .6 * d))
-      gr = g.createLinearGradient(0, hh + gap / 2, 0, hh + gap / 2 + h * .16); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x0, hh + gap / 2, w, h * .16) }
+      gr = g.createLinearGradient(0, hh + gap / 2, 0, hh + gap / 2 + h * .08); gr.addColorStop(0, 'rgba(0,0,0,.1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x0, hh + gap / 2, w, h * .16) }
     return { a, w, h, hh, gap } }
   function layout() { const slim = innerWidth < 700, rows = slim ? SLIM : WIDE; C = slim ? 14 : 22; R = rows.length
     const es = $('#events'), ecs = getComputedStyle(es), inner = es.clientWidth - parseFloat(ecs.paddingLeft) - parseFloat(ecs.paddingRight)
@@ -1950,13 +2055,14 @@ const Board = (() => {
     return false }
   function draw(now) { if (!atlas) return; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, BW, BH); let done = true
     for (const e of cells) if (!cellDraw(e, now)) done = false
-    ctx.fillStyle = '#060607'; for (let r = 0; r < R; r++) { const y = r * (ch + gy) + ch / 2 - Math.max(1.5, ch * .022) / 2; ctx.fillRect(0, y, BW, Math.max(1.5, ch * .022)) }
+    for (let r = 0; r < R; r++) { const y = r * (ch + gy) + ch / 2 - .5; for (let c = 0; c < C; c++) { const x = c * (cw + gx); ctx.fillStyle = 'rgba(6,6,7,.5)'; ctx.fillRect(x + cw, y, gx, 1) } }
     for (const e of cells) if (e.n > 0) done = false
     return done }
   const loop = (now) => { if (draw(now)) { running = false; return } raf = requestAnimationFrame(loop) }
   function run(again) { set = true; const now = performance.now() + 60
     for (const e of cells) { const n = again ? (e.tgt === 0 && e.cur === 0 ? 0 : ND + (e.tgt - e.cur + ND) % ND) : (e.tgt - e.cur + ND) % ND; if (!n) continue
-      e.from = e.cur; e.n = n; e.t0 = now + e.r * 110 + e.c * 38 + e.wob * 60 }
+      // when each flap lands is set first (left to right, row by row, slightly out of step); it starts turning as long before that as its letters need
+      const land = now + 520 + e.r * 120 + e.c * 46 + e.wob * 70, k0 = Math.max(0, n - Math.floor((land - now) / D1)); e.from = (e.cur + k0) % ND; e.n = n - k0; e.t0 = land - e.n * D1 }
     if (reduced) { cells.forEach((e) => { e.cur = e.tgt; e.n = 0 }); draw(now); return }
     if (!running) { running = true; raf = requestAnimationFrame(loop) } }
   layout(); document.fonts && document.fonts.ready.then(layout)
@@ -2106,6 +2212,8 @@ const Lamp = (() => { const el = $('#lamp'), out = { x: innerWidth * .5, y: inne
 // ---------------- E. the dive instrument: a hairline scale down the right edge, one tick and one glass fish per place ----------------
 const Dial = (() => {
   const nav = $('#dial'), ol = $('ol', nav), depthEl = $('.depth', nav), num = $('b', depthEl)
+  num.innerHTML = [0, 1, 2, 3].map(() => `<span class="dg"><i>${'0123456789'.split('').join('<br>')}</i></span>`).join(''); const strips = $$('.dg i', num)
+  const mk = document.createElement('i'); mk.className = 'mk'; mk.setAttribute('aria-hidden', 'true'); ol.appendChild(mk); const mkS = { x: 0, v: 0 }, rdS = { x: 0, v: 0 }
   const FISH = '<svg class="fi" viewBox="0 0 24 12" aria-hidden="true"><path d="M1.5 6 L8 1.6 L16 4.6 L22 1.2 L20.4 6 L22 10.8 L16 7.4 L8 10.4 Z M8 1.6 L10.2 6 L8 10.4 M16 4.6 L16 7.4"/></svg>'
   const btns = PLACES.map(([, name], k) => { const li = document.createElement('li'); li.innerHTML = `<button type="button" aria-label="Go to ${name}"><span class="nm">${name}</span>${FISH}<i class="tk"></i></button>`
     ol.appendChild(li); const b = li.firstChild; let downAt = null, tapT = 0
@@ -2120,13 +2228,47 @@ const Dial = (() => {
   const measure = () => { ty = btns.map((b) => b.parentElement.offsetTop + b.parentElement.offsetHeight / 2) }
   measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure)
   const MAXD = 3600
-  Loop.add(() => { const y = View.y, t10 = View.tops[10] || 1, endY = Math.max(t10 + 1, document.documentElement.scrollHeight - View.H)
+  let first = true
+  Loop.add((now, dt) => { const y = View.y, t9 = View.tops[9] || 1, endY = Math.max(t9 + 1, document.documentElement.scrollHeight - View.H)
     document.body.classList.toggle('athero', y < View.H * .5)
-    const k = View.at(); if (k !== cur) { cur = k; btns.forEach((b, i) => { b.parentElement.classList.toggle('on', i === k); if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') }); depthEl.style.transform = `translateY(${(ty[k] || 0).toFixed(0)}px)` }
-    const d = y <= t10 ? y / t10 : 1 - (y - t10) / (endY - t10), v = String(Math.round(clamp(d) * MAXD / 5) * 5).padStart(4, '0')
-    if (v !== shown) { shown = v; num.textContent = v } })
+    const k = View.at(); if (k !== cur) { cur = k; btns.forEach((b, i) => { b.parentElement.classList.toggle('on', i === k); if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') }) }
+    const want = ty[k] || 0; if (first || reduced) { mkS.x = rdS.x = want; mkS.v = rdS.v = 0; first = false }
+    const m1 = spring(mkS, want, dt, 'firm'), m2 = spring(rdS, want, dt, 'firm')
+    if (m1 || m2 || !mk.style.transform) { mk.style.transform = `translateY(${mkS.x.toFixed(1)}px)`; depthEl.style.transform = `translateY(${rdS.x.toFixed(1)}px)` }
+    // deepest as the events come up; from there the page rises to the surface and the depth counts back to 0000
+    const d = y <= t9 ? y / t9 : 1 - (y - t9) / (endY - t9), v = String(Math.round(clamp(d) * MAXD / 5) * 5).padStart(4, '0')
+    if (v !== shown) { shown = v; for (let i = 0; i < 4; i++) strips[i].style.transform = `translateY(${-+v[i]}em)` } })
   window.__dial = () => ({ cur, depth: shown, buttons: btns.map((b) => b.getBoundingClientRect().toJSON()) })
   return { btns } })()
+
+// ---------------- 24. deep links, back and forward, and a reload that comes back to the same place ----------------
+const Deep = (() => {
+  const ids = PLACES.map(([id]) => id), name = (k) => (k === 10 ? 'join' : ids[k])
+  const idx = (h) => { const id = (h || '').replace(/^#/, ''); if (!id || id === 'top') return 0; if (id === 'join' || id === 'end') return 10; return ids.indexOf(id) }
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual' } catch (e) {}
+  const store = (y) => { try { sessionStorage.setItem('cgs-y', String(Math.round(y))) } catch (e) {} }
+  const saved = () => { try { return +(sessionStorage.getItem('cgs-y') || 0) } catch (e) { return 0 } }
+  const settleTo = (y) => { View.measure(); const m = y + View.H / 2; for (let i = 1; i < SECS.length; i++) if (View.tops[i] <= m) Arrive.settle(i) }
+  function jumpTo(y) { settleTo(y); scrollTo(0, y); View.y = y }
+  // where to open: the place in the address, else (on a reload) where the visitor was
+  const k0 = idx(location.hash), reload = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) === 'reload'
+  let goal = null
+  if (location.hash && k0 > 0) goal = () => View.tops[k0]
+  else if (!location.hash && reload && saved() > 40) { const y = saved(); goal = () => y }
+  if (goal) { jumpTo(goal()); let moved = false; const off = () => { moved = true }; addEventListener('wheel', off, { passive: true }); addEventListener('touchstart', off, { passive: true }); addEventListener('keydown', off)
+    // the faces arriving can move the places a little: until the visitor moves, keep the place exactly in view
+    document.fonts && document.fonts.ready.then(() => { if (!moved) requestAnimationFrame(() => jumpTo(goal())) }) }
+  addEventListener('pagehide', () => store(scrollY))
+  let anc = null, len = document.documentElement.scrollHeight, holding = 0
+  const note = () => { if (holding) return; const y = scrollY; let k = 0; for (let i = 0; i < SECS.length; i++) if (View.tops[i] <= y + 1) k = i; anc = [k, (y - View.tops[k]) / Math.max(1, View.hs[k])] }
+  const hold = () => { if (!anc) return; View.measure(); const y = Math.round(View.tops[anc[0]] + anc[1] * View.hs[anc[0]]); if (Math.abs(scrollY - y) > 1) { scrollTo(0, y); View.y = y } }
+  addEventListener('resize', () => { if (Math.abs(document.documentElement.scrollHeight - len) < 2 && !holding) return; holding++; hold(); requestAnimationFrame(hold); setTimeout(hold, 200); setTimeout(() => { hold(); holding--; note(); len = document.documentElement.scrollHeight }, 420) })
+  addEventListener('scroll', note, { passive: true }); setTimeout(note, 0); document.fonts && document.fonts.ready.then(() => setTimeout(() => { len = document.documentElement.scrollHeight }, 300))
+  let last = 0; addEventListener('scroll', () => { const t = performance.now(); if (t - last > 400) { last = t; store(scrollY) } }, { passive: true })
+  // back and forward: the address carries the place; going back travels there
+  const onNav = () => { const k = idx(location.hash); if (k >= 0) Travel.go(k, true) }
+  addEventListener('popstate', onNav)
+  return { mark(k) { try { const url = k === 0 ? location.pathname + location.search : '#' + name(k); if (url !== location.pathname + location.search + location.hash && !(k === 0 && !location.hash)) history.pushState({ k }, '', url) } catch (e) {} }, idx } })()
 
 // ---------------- B. the giant words are live block fields: touch them and the blocks rise and ripple, then settle ----------------
 const Fields = (() => {
@@ -2199,7 +2341,7 @@ const Bend = (() => { if (reduced) return {}
   const jobs = []
   // the five cards bend the headline behind them
   const head = $('#flush .head h2'), cards = $$('#flush .gc')
-  cards.forEach((gc) => { const box = document.createElement('div'); box.className = 'bend'; box.setAttribute('aria-hidden', 'true'); const h = head.cloneNode(true); h.removeAttribute('class'); h.className = 'bendh'; box.appendChild(h); gc.prepend(box); jobs.push({ pane: gc, src: head, copy: h, sec: SECS[2], also: SECS[1] }) })
+  cards.forEach((gc) => { const box = document.createElement('div'); box.className = 'bend'; box.setAttribute('aria-hidden', 'true'); const h = head.cloneNode(true); h.removeAttribute('class'); h.className = 'bendh'; box.appendChild(h); gc.prepend(box); jobs.push({ pane: gc, src: head, copy: h, sec: SECS[2], also: SECS[1], card: true }) })
   // the code slab bends the photo behind it
   const slab = $('#deal .slab'), scene = $('#deal .scene')
   const sbox = document.createElement('div'); sbox.className = 'bend'; sbox.setAttribute('aria-hidden', 'true'); const scv = document.createElement('canvas'); scv.className = 'bendc'; sbox.appendChild(scv); slab.prepend(sbox)
@@ -2211,7 +2353,8 @@ const Bend = (() => { if (reduced) return {}
   const vis = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { jobs.forEach((j, k) => { if (j.sec === e.target || j.also === e.target) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target) } }) }), { rootMargin: '10% 0px' })
   new Set(jobs.flatMap((j) => [j.sec, j.also].filter(Boolean))).forEach((s) => io.observe(s))
   let reads = []
-  Loop.first(() => { reads = []; jobs.forEach((j, k) => { if (!vis.has(j.sec) && !(j.also && vis.has(j.also))) return; if (j.when && !j.when()) return; reads.push([k, j.pane.getBoundingClientRect(), j.src.getBoundingClientRect(), j.pane.offsetWidth]) }) })
+  Loop.first(() => { reads = []; jobs.forEach((j, k) => { if (!vis.has(j.sec) && !(j.also && vis.has(j.also))) return; if (j.when && !j.when()) return; reads.push([k, j.pane.getBoundingClientRect(), j.src.getBoundingClientRect(), j.pane.offsetWidth]) })
+    FX.holes = reads.filter(([k]) => jobs[k].card).map(([, p]) => p) })
   Loop.add(() => { const W = View.W, H = View.H
     for (const [k, p, s, ow] of reads) { const j = jobs[k]; if (p.bottom < 0 || p.top > H || !p.width) continue
       const sc = p.width / (ow || p.width), cx = p.left + p.width / 2, cy = p.top + p.height / 2, K = 1.06
@@ -2231,7 +2374,8 @@ const Bend = (() => { if (reduced) return {}
   function finish() { if (finished) return; finished = true; body.classList.remove('opening'); h1.style.opacity = ''; card.style.display = 'none'; School.start(); View.measure() }
   if (reduced) { finish(); return }
   const run = async () => {
-    try { await Promise.race([document.fonts.load('900 100px "Big Shoulders Display"'), new Promise((r) => setTimeout(r, 1500))]) } catch (e) {}
+    try { await Promise.race([Promise.all([document.fonts.load('900 100px "Big Shoulders Display"'), document.fonts.load('800 17px "Big Shoulders Display"'), document.fonts.ready]), new Promise((r) => setTimeout(r, 1500))]) } catch (e) {}
+    window.__fontsAtFlip = document.fonts ? [document.fonts.check('900 100px "Big Shoulders Display"'), performance.now()] : null
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
     if (finished) return
     const hr = h1.getBoundingClientRect(), W = innerWidth, H = innerHeight, narrow = W < 700
