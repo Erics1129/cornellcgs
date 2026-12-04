@@ -403,8 +403,8 @@
    "2040f9726216"
   ],
   "kit/names.js": [
-   1183,
-   "046afca88719"
+   1197,
+   "b416d06ac5e1"
   ],
   "kit/old/eye-glsl.js": [
    13090,
@@ -1691,8 +1691,8 @@
    "bde86b5703eb"
   ],
   "site/meta.json": [
-   9194,
-   "c53a4151739d"
+   9200,
+   "ec00f651af82"
   ],
   "site/mount.js": [
    2145,
@@ -2079,8 +2079,8 @@
    "f5b646e3938b"
   ],
   "site/words.html": [
-   64660,
-   "f547361ea19e"
+   64742,
+   "3f26c82dbcf4"
   ],
   "vendor/three.module.min.js": [
    691648,
@@ -2123,6 +2123,14 @@
    "films/take-games",
    "films/take-join",
    "films/take-poker"
+  ]
+ },
+ "handEdits": {
+  "note": "edited in this repo after the sync, sizes and sha1 above updated to match: the member Mike added after Daniel (the redesign tree, picker/, does not have him yet: add him there before the next film-sync, or these edits are undone). Not in protos/pg-team/content.js: the team page lays out exactly nine fish (school.js SLOTS, LOOSE, OPEN) and a tenth member throws there; Mike joins that page once the redesign gives him a place",
+  "files": [
+   "site/words.html",
+   "site/meta.json",
+   "kit/names.js"
   ]
  }
 }

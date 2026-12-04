@@ -6,11 +6,14 @@
 //     preload list, the scenes' posters and stills, the films the code names.
 //  2. No demo-only file (Build notes, test pages, plan, take.json, .md, the demo host meta), and no reference to
 //     localhost or to this Mac's paths (/Users/, cgs-redesign, picker/) in what is served.
-//  3. The build (dist/, unless --no-dist): index.html is the film page (assets/main-*.js, the live host meta, the import
-//     map before any module, every modulepreload present); every page of src/film-routes.json has its index.html,
-//     the game pages are the game shell's, the root files are there.
-//  4. git: none of the other builders' files is staged or committed on this branch; public/film/ and
-//     src/film-shell/ are committed (fast-deploy pushes HEAD to main: main must carry the film it publishes);
+//  3. The build (dist/, unless --no-dist): index.html is the home page (src/home/, scripts/vite-home.mjs): it names
+//     assets/main-*.js once (fast-deploy greps it), its media resolve and carry their file's version, its links reach
+//     pages of dist/, its anchors exist, no <video>, no local path, its words are in the HTML, the old-address forward;
+//     film-shell.html is the film page (the live host meta, the import map before any module, every modulepreload
+//     present); every page of src/film-routes.json has its index.html, the game pages are the game shell's, the film
+//     pages the film's, the root files are there.
+//  4. git: none of the other builders' files is staged or committed on this branch; public/film/, public/home/,
+//     src/film-shell/, src/home/ are committed (fast-deploy pushes HEAD to main: main must carry what it publishes);
 //     origin/main is an ancestor of HEAD (fast-deploy refuses otherwise: if not, how far behind and what a merge
 //     would touch; it does not merge).
 //  5. Sizes against the budget below, and what gh-pages will weigh after the deploy (it never deletes; GitHub Pages
@@ -18,6 +21,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
+import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
@@ -33,7 +37,9 @@ const flag = (k) => argv.includes(k)
 // gzipped; the tree 398 files, 51.7 MB; three 173 kB gzipped; game-main 441 kB (was main-*.js 442 kB before the film).
 export const BUDGET = {
   mainJs: 8e3,                 // assets/main-*.js: the router and src/film-site.ts only (the old deck must not creep back)
-  indexHtmlGz: 40e3,           // dist/index.html gzipped: head, loader and every word of the site
+  indexHtmlGz: 40e3,           // dist/film-shell.html (the film page) gzipped: head, loader and every word of the site
+  homeHtmlGz: 90e3,            // dist/index.html (the home page, one file with its styles and scripts) gzipped
+  homeMedia: 2.5e6,            // public/home/ (the home's pictures)
   firstScreenGz: 350e3,        // preload.json's modules, gzipped (the bar: home's first view under 1.5 MB desktop, 2 MB phone, media included)
   firstScreenModules: 60,      // requests for modules before the opening scene
   treeBytes: 80e6,             // public/film/ raw
@@ -135,6 +141,7 @@ else {
   const scanText = (label, text) => { const m = LOCAL.exec(text); if (m) hits.push(`${label}: …${text.slice(Math.max(0, m.index - 50), m.index + 60).replace(/\s+/g, ' ')}…`) }
   for (const [r, f] of onDisk) if (TEXT.test(r)) scanText(r, fs.readFileSync(f, 'utf8'))
   for (const f of ['head.html', 'words.html', 'meta.json', 'static/404.html', 'static/robots.txt', 'static/sitemap.xml']) if (fs.existsSync(path.join(SHELL, f))) scanText('src/film-shell/' + f, fs.readFileSync(path.join(SHELL, f), 'utf8'))
+  if (fs.existsSync(path.join(REPO, 'src/home/index.html'))) scanText('src/home/index.html', fs.readFileSync(path.join(REPO, 'src/home/index.html'), 'utf8'))
   // --allow a,b: the lead's waiver for named files (a kit fix that cannot land tonight); they are still reported
   const allowArg = argv.indexOf('--allow') >= 0 ? argv[argv.indexOf('--allow') + 1] || '' : ''
   const allowed = new Set(allowArg.split(',').filter(Boolean))
@@ -151,34 +158,92 @@ else {
 const ROUTES = JSON.parse(fs.readFileSync(path.join(REPO, 'src/film-routes.json'), 'utf8'))
 if (flag('--no-dist')) warn('dist/ not checked (--no-dist)')
 else if (!fs.existsSync(path.join(DIST, 'index.html'))) fail('dist/index.html does not exist: build first (npm run build && node scripts/stubs.mjs)')
+else if (!fs.existsSync(path.join(DIST, 'film-shell.html'))) fail('dist/film-shell.html (the film page) does not exist: the build did not run scripts/vite-home.mjs')
 else {
-  const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
+  // ---- the home page, dist/index.html (src/home/, scripts/vite-home.mjs)
+  const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
   // exactly as fast-deploy.sh finds it: grep -o 'assets/main-[^"]*\.js' (one match, or its live check never agrees)
-  const mains = html.match(/assets\/main-[^"]*\.js/g) || []
+  const mains = home.match(/assets\/main-[^"]*\.js/g) || []
   const main = mains.length === 1 && /^assets\/main-[\w-]+\.js$/.test(mains[0]) ? [mains[0]] : null
   if (!main) fail(`dist/index.html must name assets/main-*.js exactly once, as a file (fast-deploy greps for it): found ${JSON.stringify(mains)}`)
+  else if (!fs.existsSync(path.join(DIST, main[0]))) fail(`dist/index.html names ${main[0]}, which dist/ does not have`)
   else {
     const size = fs.statSync(path.join(DIST, main[0])).size
     ;(size <= BUDGET.mainJs ? ok : fail)(`${main[0]}: ${kb(size)} (budget ${kb(BUDGET.mainJs)})`)
   }
-  for (const part of ['head', 'loader', 'preload', 'body', 'words']) if (!html.includes(`<!--film:${part}-->`)) fail(`dist/index.html has no film ${part} part`)
-  if (!/<meta name="cgs-host" content="live"/.test(html)) fail('dist/index.html lacks <meta name="cgs-host" content="live">')
+  if (!home.includes('<!--home:head-->') || home.includes('<!--film:body-->')) fail('dist/index.html is not the home page (no <!--home:head--> block, or the film\'s body)')
+  else ok('dist/index.html is the home page (src/home/index.html)')
+  if (!/<link rel="canonical" href="https:\/\/cornellcgs\.org\/">/.test(home)) fail('the home has no canonical https://cornellcgs.org/')
+  if (!/<title>[^<]*Cornell Computational Game Society[^<]*<\/title>/.test(home)) fail('the home\'s title does not name Cornell Computational Game Society')
+  for (const t of ['og:title', 'og:description', 'og:url', 'og:image']) if (!new RegExp(`<meta property="${t}" content="[^"]+"`).test(home)) fail(`the home has no ${t}`)
+  const ogImg = (/<meta property="og:image" content="https:\/\/cornellcgs\.org(\/[^"]+)"/.exec(home) || [])[1]
+  if (ogImg && !fs.existsSync(path.join(DIST, ogImg))) fail(`the home's share picture ${ogImg} is not in dist/`)
+  const fav = [...home.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"/g)].map((m) => m[1])
+  if (!fav.length) fail('the home has no favicon')
+  for (const f of fav) if (!fs.existsSync(path.join(DIST, f))) fail(`the home's icon ${f} is not in dist/`)
+  if (/<video\b/i.test(home)) fail('the home has a <video>')
+  const homeLocal = /\/Users\/|file:\/\/|localhost|127\.0\.0\.1|cgs-redesign|\bpicker\//.exec(home)
+  if (homeLocal) fail(`the home names a local path or host: …${home.slice(Math.max(0, homeLocal.index - 40), homeLocal.index + 40)}…`)
+  else ok('the home names no local path, localhost or <video>')
+  if (!/location\.replace\(t\[m\[1\]\]\)/.test(home)) fail('the home lacks the forward of the old deck\'s addresses (/#p/join)')
+  // its media: every /home/ file it names is in dist/ and carries ?v=<that file's sha1>
+  const media = [...home.matchAll(/\/home\/([\w./-]+?\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm|json|woff2?))(\?v=([a-f0-9]+))?(?![\w./-])/g)]
+  const mediaBad = []
+  for (const [, f, , v] of media) {
+    const file = path.join(DIST, 'home', f)
+    if (!fs.existsSync(file)) { mediaBad.push(`/home/${f} is not in dist/`); continue }
+    const want = crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 10)
+    if (v !== want) mediaBad.push(`/home/${f} carries ${v ? '?v=' + v : 'no version'}, its file is ${want}`)
+  }
+  if (!media.length) fail('the home names no /home/ media (its pictures are gone?)')
+  else if (mediaBad.length) fail(`the home's media: ${mediaBad.join('; ')}`)
+  else ok(`the home's ${new Set(media.map((m) => m[1])).size} media files are in dist/home/, each named with its own version (${media.length} references)`)
+  const homeBytes = walk(path.join(REPO, 'public/home')).reduce((n, f) => n + fs.statSync(f).size, 0)
+  ;(homeBytes <= BUDGET.homeMedia ? ok : fail)(`public/home/: ${kb(homeBytes)} (budget ${kb(BUDGET.homeMedia)})`)
+  // its links: each root-relative one is a page or file of dist/, each in-page anchor an element
+  const hrefs = [...home.matchAll(/\bhref="([^"]*)"/g)].map((m) => m[1])
+  const ids = new Set([...home.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))
+  const linkBad = []
+  let internal = 0
+  for (const h of hrefs) {
+    if (h.startsWith('#')) { if (h.length > 1 && !ids.has(h.slice(1))) linkBad.push(`${h} (no such id)`); continue }
+    if (/^https:\/\/(?:www\.)?cornellcgs\.org/.test(h)) { if (!/^https:\/\/cornellcgs\.org\/$/.test(h)) linkBad.push(`${h} (absolute: should be root-relative)`); continue }
+    if (!h.startsWith('/') || h.startsWith('//')) continue
+    internal++
+    const p = decodeURIComponent(h.split(/[?#]/)[0])
+    const ok2 = p.endsWith('/') ? fs.existsSync(path.join(DIST, p, 'index.html')) : fs.existsSync(path.join(DIST, p)) && fs.statSync(path.join(DIST, p)).isFile()
+    if (!ok2) linkBad.push(`${h} (not in dist/)`)
+  }
+  if (linkBad.length) fail(`the home's links: ${linkBad.join('; ')}`)
+  else ok(`the home's ${internal} links into the site reach pages or files of dist/, its anchors exist`)
+  // the words for crawlers and readers without scripts: in the HTML itself
+  const text = home.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  const heads = (home.match(/<h[12]\b/gi) || []).length
+  ;(text.length >= 1500 && heads >= 5 ? ok : fail)(`the home's words are in its HTML: ${text.length} characters of text, ${heads} h1/h2 headings`)
+  const homeGz = zlib.gzipSync(home, { level: 9 }).length
+  ;(homeGz <= BUDGET.homeHtmlGz ? ok : fail)(`dist/index.html (home): ${kb(home.length)} raw, ${kb(homeGz)} gzipped (budget ${kb(BUDGET.homeHtmlGz)})`)
+
+  // ---- the film page, dist/film-shell.html (the base of every film page, scripts/stubs.mjs)
+  const html = fs.readFileSync(path.join(DIST, 'film-shell.html'), 'utf8')
+  if (main && !html.includes(main[0])) fail(`dist/film-shell.html does not load ${main[0]}, the entry the home names for the deploy's check`)
+  for (const part of ['head', 'loader', 'preload', 'body', 'words']) if (!html.includes(`<!--film:${part}-->`)) fail(`dist/film-shell.html has no film ${part} part`)
+  if (!/<meta name="cgs-host" content="live"/.test(html)) fail('dist/film-shell.html lacks <meta name="cgs-host" content="live">')
   const im = html.search(/<script type="importmap">/)
   const firstModule = html.search(/<script[^>]*type="module"|<link[^>]*rel="modulepreload"/)
-  if (im < 0) fail('dist/index.html has no import map')
+  if (im < 0) fail('dist/film-shell.html has no import map')
   else if (firstModule >= 0 && im > firstModule) fail('the import map comes after a module: three would not resolve')
   else {
     const map = JSON.parse(/<script type="importmap">([\s\S]*?)<\/script>/.exec(html)[1])
     const target = map.imports && map.imports.three && String(map.imports.three).replace(/\?v=[a-f0-9]+$/, '')   // (modules carry the build's version: scripts/film-bust.mjs)
     if (target !== '/film/vendor/three.module.min.js') fail(`the import map sends three to ${target}`)
-    else ok('dist/index.html is the film page: live host, import map first (three -> /film/vendor/), the main entry')
+    else ok('dist/film-shell.html is the film page: live host, import map first (three -> /film/vendor/), the main entry')
   }
   const pre = [...html.matchAll(/<link rel="(?:modulepreload|preload)"(?: as="fetch" crossorigin)? href="(\/film\/[^"]+)"/g)].map((m) => m[1])
   const gone = pre.filter((u) => !fs.existsSync(path.join(DIST, u.replace(/\?v=[a-f0-9]+$/, ''))))
-  if (gone.length) fail(`dist/index.html preloads ${gone.length} file(s) dist/ does not have: ${gone.slice(0, 5).join(', ')}`)
-  else ok(`dist/index.html preloads ${pre.length} files of the film, all in dist/film/`)
+  if (gone.length) fail(`dist/film-shell.html preloads ${gone.length} file(s) dist/ does not have: ${gone.slice(0, 5).join(', ')}`)
+  else ok(`dist/film-shell.html preloads ${pre.length} files of the film, all in dist/film/`)
   const gz = zlib.gzipSync(html, { level: 9 }).length
-  ;(gz <= BUDGET.indexHtmlGz ? ok : fail)(`dist/index.html: ${kb(html.length)} raw, ${kb(gz)} gzipped (budget ${kb(BUDGET.indexHtmlGz)})`)
+  ;(gz <= BUDGET.indexHtmlGz ? ok : fail)(`dist/film-shell.html: ${kb(html.length)} raw, ${kb(gz)} gzipped (budget ${kb(BUDGET.indexHtmlGz)})`)
   // every page
   const need = [...Object.values(ROUTES.games).map((s) => [s, 'game']), ...ROUTES.film.map((p) => [p.path, 'film'])]
   const missing = [], wrong = []
@@ -211,10 +276,10 @@ try {
   const badStaged = staged.filter((f) => under(f, [...STRICT, ...WIP]))
   if (badStaged.length) fail(`other builders' files are staged: ${badStaged.join(', ')} (unstage them: git restore --staged <file>)`)
   else ok(`nothing of the other builders' work is staged${staged.length ? ` (${staged.length} file(s) staged)` : ''}`)
-  const dirty = git('status', '--porcelain', '--', 'public/film', 'src/film-shell').split('\n').filter(Boolean)
+  const dirty = git('status', '--porcelain', '--', 'public/film', 'src/film-shell', 'public/home', 'src/home').split('\n').filter(Boolean)
   const tracked = git('ls-files', '--', 'public/film').split('\n').filter(Boolean).length
-  if (dirty.length || !tracked) fail(`public/film/ and src/film-shell/ must be committed before deploying (fast-deploy pushes HEAD to main): ${tracked ? dirty.length + ' path(s) not committed' : 'not in git at all'}; git add public/film src/film-shell && git commit`)
-  else ok(`public/film/ is committed (${tracked} files) and clean`)
+  if (dirty.length || !tracked || !git('ls-files', '--', 'src/home/index.html')) fail(`public/film/, src/film-shell/, public/home/ and src/home/ must be committed before deploying (fast-deploy pushes HEAD to main): ${tracked ? dirty.length + ' path(s) not committed' : 'not in git at all'}; git add public/film src/film-shell public/home src/home && git commit`)
+  else ok(`public/film/ (${tracked} files), src/film-shell/, public/home/ and src/home/ are committed and clean`)
   if (!flag('--no-fetch')) {
     // as fast-deploy.sh does: this Mac's default git has no https helper, the Command Line Tools' one does
     const CLT = '/Library/Developer/CommandLineTools/usr/libexec/git-core'

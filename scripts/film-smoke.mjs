@@ -1,8 +1,13 @@
 // Open the built site in a real browser, the way GitHub Pages will serve it, and fail on anything broken:
 //   node scripts/film-smoke.mjs [--dist dist] [--also public] [--out dir] [--live] [--throttle] [--only /join/,/minigames/]
-// For each page (the film's home, a film page, an old address, a scene's page, the mini games, a game, the admin):
-// every request the page makes (none may fail), console errors, whether the film site or the game really started,
-// and a screenshot. Then every link and asset the pages name is fetched once (nothing may 404).
+//                               [--all] [--no-home-engines]   (--only may name any address, /film/planes/ too)
+// For each page (the home, film pages, an old address, a scene's page, the mini games, a game, the admin):
+// every request the page makes (none may fail), console errors, whether the home, the film site or the game really
+// started, and a screenshot. On the home (src/home/): every fish of the instrument (#dial) takes the page to its place,
+// and "Deal a hand" deals (the calculator runs and shows its result), in desktop Chromium and again in tablet and
+// phone WebKit (--no-home-engines: Chromium only). From a film page, going home (the router, as the logo and the menu
+// do, and a link to /) is a real page load of the home, not the film's own home. --all: every film address and every
+// game too. Then every link and asset the pages name is fetched once (nothing may 404).
 // --live      also shoot the same game pages on https://cornellcgs.org and report how much the pictures differ
 // --throttle  the first screen of / on a throttled phone line (Lighthouse's mobile preset: 150 ms, 1.6 Mbps, 4x CPU):
 //             bytes and requests before fcp (the inline loader's paper and name), boot (the inline loader steps
@@ -27,8 +32,9 @@ async function playwright() {
   throw new Error('Playwright was not found: set CGS_PLAYWRIGHT_MODULE to its index.mjs')
 }
 
+const ROUTES = JSON.parse(fs.readFileSync(path.join(REPO, 'src/film-routes.json'), 'utf8'))
 const PAGES = [
-  { path: '/', kind: 'film' },
+  { path: '/', kind: 'home' },
   { path: '/join/', kind: 'film' },
   { path: '/contact/', kind: 'film' },
   { path: '/film/poker/', kind: 'film' },
@@ -36,6 +42,12 @@ const PAGES = [
   { path: '/minigames/inkMaze/', kind: 'game' },
   { path: '/admin/', kind: 'admin' },
 ]
+if (flag('--all') || String(opt('--only', '')).split(',').some((u) => u && !PAGES.some((x) => x.path === u))) {
+  for (const p of ROUTES.film) if (!PAGES.some((x) => x.path === `/${p.path}/`)) PAGES.push({ path: `/${p.path}/`, kind: 'film' })
+  for (const g of Object.values(ROUTES.games)) if (!PAGES.some((x) => x.path === `/${g}/`)) PAGES.push({ path: `/${g}/`, kind: 'game' })
+}
+// --only may name any address: one not listed above is a film page (a scene's page, /film/<slot>/)
+for (const u of String(opt('--only', '')).split(',').filter(Boolean)) if (!PAGES.some((x) => x.path === u)) PAGES.push({ path: u, kind: 'film' })
 const only = opt('--only', null)
 const pages = only ? PAGES.filter((p) => only.split(',').includes(p.path)) : PAGES
 fs.mkdirSync(OUT, { recursive: true })
@@ -62,6 +74,9 @@ async function visit(page, url, kind) {
   if (kind === 'film') {
     started = await page.waitForFunction(() => window.__site && (window.__site.film || window.__site.calm), null, { timeout: 30000 }).then(() => true, () => false)
     await page.waitForTimeout(6000)
+  } else if (kind === 'home') {
+    started = await page.waitForFunction(() => typeof window.__dial === 'function' && document.querySelectorAll('#dial button').length === document.querySelectorAll('[data-place]').length, null, { timeout: 30000 }).then(() => true, () => false)
+    await page.waitForTimeout(3600)
   } else {
     started = await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0 }, null, { timeout: 30000 }).then(() => true, () => false)
     await page.waitForTimeout(3000)
@@ -81,6 +96,49 @@ async function visit(page, url, kind) {
   return { reqs, errors, started, state, ms: Date.now() - t0 }
 }
 
+/** The home's own working parts: each fish of the instrument reaches its place; "Deal a hand" deals. -> [problems] */
+async function homeWorks(page, { touch = false } = {}) {
+  const bad = []
+  // console errors while the fish swim and the cards are dealt count too
+  const onConsole = (m) => { if (m.type() === 'error') bad.push('console: ' + m.text().slice(0, 300)) }
+  const onError = (e) => bad.push('pageerror: ' + String(e.message).slice(0, 300))
+  page.on('console', onConsole); page.on('pageerror', onError)
+  const ev = (f, a) => page.evaluate(f, a)
+  const top = (k) => ev((k) => { let y = 0, e = document.querySelector(`[data-place="${k}"]`); while (e) { y += e.offsetTop; e = e.offsetParent } return y }, k)
+  const n = await ev(() => document.querySelectorAll('[data-place]').length)
+  if (n < 2) return ['the home has no places ([data-place])']
+  const tap = async (x, y) => { if (touch) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y) }
+  const reached = []
+  for (let k = 0; k < n; k++) {
+    const from = (k + 2) % n || 1
+    await ev((y) => scrollTo(0, y), from === 0 ? 0 : await top(from))
+    await page.waitForTimeout(700)
+    const b = await ev((k) => { const r = document.querySelectorAll('#dial button')[k].getBoundingClientRect(); return [r.right - Math.min(14, r.width / 2), r.top + r.height / 2] }, k)
+    await tap(b[0], b[1])
+    const t = k === 0 ? 0 : await top(k)
+    const ok = await page.waitForFunction(([t, k]) => Math.abs(scrollY - t) < 6 && window.__dial().cur === k && !document.body.classList.contains('travel'), [t, k], { timeout: 6000, polling: 100 }).then(() => true, () => false)
+    // (arrived: in place, the instrument says so, and the page's travel is over, else the next scroll is overruled)
+    if (!ok) bad.push(`the fish of place ${k} did not take the page there (scrollY ${await ev(() => scrollY)}, place at ${t}, instrument at ${(await ev(() => window.__dial())).cur})`)
+    else reached.push(k)
+  }
+  // Deal a hand: the first deal starts when its place is reached, then "Deal again" deals another
+  const t3 = await top(3)
+  await ev((y) => scrollTo(0, y - 10), t3); await page.waitForTimeout(200); await ev((y) => scrollTo(0, y), t3)
+  let dealt = await page.waitForFunction(() => window.__dealt, null, { timeout: 15000 }).then(() => true, () => false)
+  if (!dealt) bad.push('"Deal a hand" did not deal when its place was reached')
+  else {
+    await ev(() => { window.__dealt = null; document.querySelector('#deal .again').click() })
+    dealt = await page.waitForFunction(() => window.__dealt, null, { timeout: 15000 }).then(() => true, () => false)
+    const d = dealt ? await ev(() => ({ d: window.__dealt, q: window.__deal() })) : null
+    if (!dealt) bad.push('"Deal again" did not deal')
+    else if (!(d.d.deals > 0) || d.q.final == null || (d.q.final * 100).toFixed(1) + '%' !== d.d.shown) bad.push(`the dealt hand's result does not add up: ${JSON.stringify(d)}`)
+    else console.log(`  home: deal again -> ${d.d.shown} over ${d.d.deals} hands`)
+  }
+  console.log(`  home: the fish reached ${reached.length} of ${n} places`)
+  page.off('console', onConsole); page.off('pageerror', onError)
+  return bad
+}
+
 console.log(`film-smoke: ${DIST}${ALSO ? ' + ' + ALSO : ''} at ${server.url}`)
 // Cloudflare's own trace address (the loading screen's terminal asks it for the visitor's address) exists only behind
 // Cloudflare: a local preview answers 404 for it, which is expected, not a fault
@@ -94,7 +152,9 @@ for (const p of pages) {
   await page.screenshot({ path: shot })
   // Google's sign-in button refuses any origin but cornellcgs.org's: on a local preview that is expected, not a fault
   const localOnly = (u) => !/cornellcgs\.org/.test(server.url) && /^https:\/\/accounts\.google\.com\/gsi\//.test(u)
-  const bad = r.reqs.filter((q) => (q.status === 0 || q.status >= 400) && !localOnly(q.url) && !cfOnly(q.url))
+  // a blob: address is one of the page's own files already in memory (env.asset): a browser aborting its first read of
+  // a film there (it reads the start, then asks again by range) is not a missing file
+  const bad = r.reqs.filter((q) => (q.status === 0 || q.status >= 400) && !/^(blob|data):/.test(q.url) && !localOnly(q.url) && !cfOnly(q.url))
   if (r.reqs.some((q) => q.status === 404 && cfOnly(q.url))) { const i = r.errors.findIndex((e) => /status of 404/.test(e)); if (i >= 0) r.errors.splice(i, 1) }
   r.errors = r.errors.filter((e) => !/GSI_LOGGER\]: The given origin is not allowed/.test(e) && !(/status of 403/.test(e) && r.reqs.some((q) => q.status === 403 && localOnly(q.url))))
   r.reqs = r.reqs.filter((q) => !/^(blob|data):/.test(q.url)) // env.asset's blob URLs are the page's own files
@@ -104,6 +164,26 @@ for (const p of pages) {
   for (const q of bad) fail(`${p.path}: ${q.status || q.failure} ${q.url}`)
   for (const e of r.errors) fail(`${p.path}: console: ${e.slice(0, 300)}`)
   if (p.kind === 'film' && r.state.host !== 'live') fail(`${p.path}: no <meta name="cgs-host" content="live">`)
+  if (p.kind === 'home') {
+    if (r.state.film || r.state.host) fail(`${p.path}: the home carries the film site (host meta or window.__cgsFilm)`)
+    if (await page.evaluate(() => document.querySelectorAll('video').length)) fail(`${p.path}: the home has a <video>`)
+    if (r.started) for (const b of await homeWorks(page)) fail(`${p.path} (Chromium): ${b}`)
+  }
+  if (p.kind === 'film' && p.path === '/join/') {
+    // going home from a film page: the router (logo, menu, "back to start") and a plain link both load the home itself
+    for (const how of ['router', 'link']) {
+      await page.evaluate(() => { window.__notReloaded = 1 })
+      const nav = page.waitForNavigation({ timeout: 15000 }).catch(() => null)
+      if (how === 'router') await page.evaluate(() => window.__site.router.go('/'))
+      else await page.evaluate(() => { const a = document.createElement('a'); a.href = '/'; a.textContent = 'home'; (document.querySelector('#words') || document.body).appendChild(a); a.click() })
+      await nav
+      const at = await page.waitForFunction(() => typeof window.__dial === 'function', null, { timeout: 20000 }).then(() => true, () => false)
+      const st = await page.evaluate(() => ({ path: location.pathname, same: window.__notReloaded === 1, film: !!window.__cgsFilm }))
+      if (!at || st.same || st.film || st.path !== '/') fail(`/join/: going home by the ${how} did not load the home page (${JSON.stringify(st)})`)
+      else console.log(`  /join/ -> home by the ${how}: a real page load of the home`)
+      if (how === 'router') { await page.goto(server.url.replace(/\/$/, '') + '/join/', { waitUntil: 'load' }); await page.waitForFunction(() => window.__site && (window.__site.film || window.__site.calm), null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(1500) }
+    }
+  }
   if (p.kind === 'game' && r.state.host) fail(`${p.path}: a mini game page carries the film's host meta`)
   for (const h of [...r.state.links, ...r.state.assets]) if (h && !/^(mailto:|tel:|#|javascript:|data:|blob:)/.test(h)) linkSet.add(new URL(h, server.url.replace(/\/$/, '') + p.path).href)
   for (const q of local) linkSet.add(q.url.split('#')[0])
@@ -112,6 +192,26 @@ for (const p of pages) {
   if (Object.keys(hosts).length) console.log(`  elsewhere: ${Object.entries(hosts).map(([h, n]) => `${h} ${n}`).join(', ')}`)
   report.pages.push({ ...p, started: r.started, requests: local.length, external: hosts, bad, errors: r.errors, state: { ...r.state, links: r.state.links.length, assets: r.state.assets.length }, shot })
   await ctx.close()
+}
+
+// the home again in tablet and phone WebKit: 0 console errors, nothing missing, the fish and the dealer work
+if (pages.some((p) => p.kind === 'home') && !flag('--no-home-engines')) {
+  const { webkit } = await playwright()
+  const wk = await webkit.launch()
+  for (const [name, o] of [['tablet WebKit', { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 1, hasTouch: true }], ['phone WebKit', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }]]) {
+    const ctx = await wk.newContext(o)
+    const page = await ctx.newPage()
+    const r = await visit(page, server.url, 'home')
+    const bad = r.reqs.filter((q) => (q.status === 0 || q.status >= 400) && !/^(blob|data):/.test(q.url))
+    console.log(`/ [home, ${name}] ${r.started ? 'started' : 'DID NOT START'}; ${r.reqs.length} requests; ${r.errors.length} console errors`)
+    if (!r.started) fail(`/ (${name}): the home did not start`)
+    for (const q of bad) fail(`/ (${name}): ${q.status || q.failure} ${q.url}`)
+    if (r.started) for (const b of await homeWorks(page, { touch: true })) fail(`/ (${name}): ${b}`)
+    for (const e of r.errors) fail(`/ (${name}): console: ${e.slice(0, 300)}`)
+    await page.screenshot({ path: path.join(OUT, 'home-' + name.split(' ')[0] + '.png') })
+    await ctx.close()
+  }
+  await wk.close()
 }
 
 // every address and file the pages name, once (same origin only), as GitHub Pages would answer it
@@ -194,7 +294,8 @@ if (flag('--throttle')) {
   const wall0 = Date.now()
   await page.goto(server.url, { waitUntil: 'domcontentloaded', timeout: 120000 })
   const navStart = await page.evaluate(() => performance.timeOrigin)
-  await page.waitForFunction(() => window.__marks && window.__marks.ready != null, null, { timeout: 90000 }).catch(() => {})
+  // the film's marks (boot, live, ready) exist only where the film plays; the home (/) has fcp and lcp
+  await page.waitForFunction(() => window.__marks && (window.__marks.ready != null || (!window.__site && document.readyState === 'complete' && window.__marks.lcp != null && performance.now() > 4000)), null, { timeout: 90000 }).catch(() => {})
   await page.waitForTimeout(500)
   const marks = await page.evaluate(() => window.__marks)
   const t0 = Math.min(...[...net.values()].map((r) => r.start))

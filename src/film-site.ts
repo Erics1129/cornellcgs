@@ -52,6 +52,54 @@ function runModule(src: string): Promise<void> {
   })
 }
 
+/**
+ * '/' is the home page (src/home/, scripts/vite-home.mjs), a page of its own: the film never plays it in place. Every
+ * way the film goes home (the logo, the menu, a page's "back to start", a link in the words) ends in the router's
+ * history.pushState('/'), which becomes a real page load here; a plain click on a link to '/' is let through to the
+ * browser before the film's own handlers take it (so the film does not start its way home first); and going back
+ * onto an entry whose address is '/' loads the home too.
+ */
+function homeIsItsOwnPage(): void {
+  const isHome = (u: URL) => u.origin === location.origin && (u.pathname === '/' || u.pathname === '/index.html')
+  if (isHome(new URL(location.href))) return // this page is at '/' (an old cached copy): nothing to leave for
+  const push = history.pushState.bind(history)
+  history.pushState = (data: unknown, unused: string, url?: string | URL | null) => {
+    if (url != null) {
+      const u = new URL(String(url), location.href)
+      if (isHome(u)) {
+        location.assign(u.href)
+        return
+      }
+    }
+    push(data, unused, url)
+  }
+  addEventListener(
+    'click',
+    (ev) => {
+      if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
+      const a = ev.target instanceof Element ? ev.target.closest('a[href]') : null
+      if (!a || (a.getAttribute('target') || '_self') !== '_self') return
+      let u: URL
+      try {
+        u = new URL(a.getAttribute('href') || '', location.href)
+      } catch {
+        return
+      }
+      if (isHome(u)) ev.stopPropagation()
+    },
+    true,
+  )
+  addEventListener(
+    'popstate',
+    (ev) => {
+      if (!isHome(new URL(location.href))) return
+      ev.stopImmediatePropagation()
+      location.reload()
+    },
+    true,
+  )
+}
+
 export async function startFilmSite(): Promise<void> {
   // Links from the old deck (/#p/join) went to a page by hash: forward them to its address, as before.
   const legacy = location.hash.match(/^#p\/([a-z-]+)$/)
@@ -60,6 +108,7 @@ export async function startFilmSite(): Promise<void> {
     location.replace('/' + old.path + '/')
     return
   }
+  homeIsItsOwnPage()
   const w = window as unknown as { __cgsRoute?: string; __cgsFilm?: Readonly<FilmStart> }
   const at = filmRoute(location.pathname)
   w.__cgsFilm = Object.freeze({

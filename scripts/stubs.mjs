@@ -6,7 +6,7 @@
 // - the mini games (/minigames/ and each game): built from dist/game-shell.html, the mini games' page as index.html
 //   was before the film site, with the same title, description, picture, first-paint colour and window.__cgsPage as
 //   before; the old dash addresses (/ink-maze/ ...) forward to them as before.
-// - the film site (everything else): built from dist/index.html. The old addresses (/whoWeAre/, /whatWeDo/,
+// - the film site (everything else but / , which is the home page, src/home/): built from dist/film-shell.html. The old addresses (/whoWeAre/, /whatWeDo/,
 //   /mlProcess/, /events/, /world/, /ourTeam/, /advisors/, /join/, /contact/, /privacy/, /terms/), the film site's
 //   own short ones (/about/, /work/, /team/, /games/) and one per scene of the film (/film/<slot>/). Title,
 //   description, canonical and picture come from src/film-shell/meta.json (made by the words builder from
@@ -151,8 +151,10 @@ for (const id of Object.keys(ROUTES.games)) {
 }
 
 // ---------------------------------------------------------------------------------------------- the film site
-const filmBase = readFileSync(join(dist, 'index.html'), 'utf8')
-if (!filmBase.includes('<!--film:head-->')) throw new Error('dist/index.html is not the film page (no <!--film:head--> part): build with the film shell plugin first')
+// the film page: dist/film-shell.html (scripts/vite-home.mjs moves it there; dist/index.html is the home page)
+const filmFile = existsSync(join(dist, 'film-shell.html')) ? 'film-shell.html' : 'index.html'
+const filmBase = readFileSync(join(dist, filmFile), 'utf8')
+if (!filmBase.includes('<!--film:head-->')) throw new Error(`dist/${filmFile} is not the film page (no <!--film:head--> part): build with the film shell plugin first`)
 const reRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** set (or add, inside the film head) a <meta name|property="key" content="..."> */
 function setMeta(html, attr, key, value) {

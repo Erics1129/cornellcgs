@@ -174,7 +174,7 @@ export const people = {
     },
     // TODO(club): roles, majors, photos and bios. Every field is present so the
     // admin shows a photo drop zone, major, experience and skills for each person.
-    ...['Yicheng', 'Michael', 'Henrique', 'Eric', 'Selina', 'Christina', 'Daniel'].map((name) => ({
+    ...['Yicheng', 'Michael', 'Henrique', 'Eric', 'Selina', 'Christina', 'Daniel', 'Mike'].map((name) => ({
       name,
       role: '',
       major: '',
@@ -206,7 +206,7 @@ export const team: Array<{ label: string; alt: string; people: Array<{ name: str
   {
     label: 'Members',
     alt: 'The Team',
-    people: ['Yicheng', 'Michael', 'Henrique', 'Eric', 'Selina', 'Christina', 'Daniel'].map((name) => ({ name, major: '' })),
+    people: ['Yicheng', 'Michael', 'Henrique', 'Eric', 'Selina', 'Christina', 'Daniel', 'Mike'].map((name) => ({ name, major: '' })),
   },
 ]
 
