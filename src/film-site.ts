@@ -17,6 +17,8 @@ export type FilmStart = {
   from: string
   /** where the tree is served */
   root: string
+  /** where the site lives: '/' (cornellcgs.org's film pages), '/old/' (the old site, docs/OLD-SITE.md) */
+  base: string
 }
 
 const ROOT = '/film/'
@@ -24,10 +26,16 @@ const ROOT = '/film/'
 // import map entry per module), so a new deploy is never mixed with files a cache still holds
 const FILM_V = (globalThis as { __filmV?: string }).__filmV
 const ENTRY = ROOT + 'site/main.js' + (FILM_V ? '?v=' + FILM_V : '')
+// the old site's pages say window.__cgsBase = '/old/' (scripts/stubs.mjs): the film is their home, every address of
+// theirs is under that prefix (public/old/router.js gives the film's router the same base)
+const DECLARED_BASE = (globalThis as { __cgsBase?: string }).__cgsBase
+const BASE = typeof DECLARED_BASE === 'string' && /^\/[a-z0-9-]+\/$/i.test(DECLARED_BASE) ? DECLARED_BASE : '/'
 
 /** The film site's route for an address: '/ourTeam/' -> '/team', '/contact/' -> '/join' (section 'contact'). */
-export function filmRoute(pathname: string): { route: string; section: string | null } {
-  const p = pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/'
+export function filmRoute(pathname: string, base = BASE): { route: string; section: string | null } {
+  let p = pathname.replace(/\/{2,}/g, '/')
+  if (base !== '/' && (p + '/').startsWith(base)) p = p.slice(base.length - 1)
+  p = p.replace(/\/+$/, '') || '/'
   if (p === '/' || p === '/index.html') return { route: '/', section: null }
   const scene = p.match(/^\/film\/([a-z0-9-]{1,40})$/)
   if (scene) return { route: '/film/' + scene[1], section: null }
@@ -100,15 +108,35 @@ function homeIsItsOwnPage(): void {
   )
 }
 
+/**
+ * The old site's pages name their own address as canonical (scripts/stubs.mjs). The film writes each route's canonical
+ * and og:url from its meta.json as it goes (the root's addresses): here they are put back to the address the page is
+ * at, under /old/, each time the film changes them, so the old site never claims the root's pages.
+ */
+function keepOwnCanonical(): void {
+  const own = () => 'https://cornellcgs.org' + location.pathname
+  const fix = () => {
+    const c = document.head.querySelector('link[rel="canonical"]')
+    if (c && c.getAttribute('href') !== own()) c.setAttribute('href', own())
+    const u = document.head.querySelector('meta[property="og:url"]')
+    if (u && u.getAttribute('content') !== own()) u.setAttribute('content', own())
+  }
+  new MutationObserver(fix).observe(document.head, { subtree: true, attributes: true, attributeFilter: ['href', 'content'] })
+  addEventListener('popstate', fix)
+  fix()
+}
+
 export async function startFilmSite(): Promise<void> {
   // Links from the old deck (/#p/join) went to a page by hash: forward them to its address, as before.
   const legacy = location.hash.match(/^#p\/([a-z-]+)$/)
   const old = legacy && FILM_PAGES.find((x) => x.id === legacy[1])
   if (old) {
-    location.replace('/' + old.path + '/')
+    location.replace(BASE + old.path + '/')
     return
   }
-  homeIsItsOwnPage()
+  // on cornellcgs.org's own film pages '/' is the new home; the old site's home is the film itself
+  if (BASE === '/') homeIsItsOwnPage()
+  else keepOwnCanonical()
   const w = window as unknown as { __cgsRoute?: string; __cgsFilm?: Readonly<FilmStart> }
   const at = filmRoute(location.pathname)
   w.__cgsFilm = Object.freeze({
@@ -118,6 +146,7 @@ export async function startFilmSite(): Promise<void> {
     section: at.section,
     from: location.pathname,
     root: ROOT,
+    base: BASE,
   } satisfies FilmStart)
   try {
     // site/main.js starts the film (or the calm page) as soon as it runs, exactly as it does in site.html

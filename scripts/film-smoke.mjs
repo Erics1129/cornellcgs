@@ -1,6 +1,10 @@
 // Open the built site in a real browser, the way GitHub Pages will serve it, and fail on anything broken:
 //   node scripts/film-smoke.mjs [--dist dist] [--also public] [--out dir] [--live] [--throttle] [--only /join/,/minigames/]
 //                               [--all] [--no-home-engines]   (--only may name any address, /film/planes/ too)
+// The old site (/old/, docs/OLD-SITE.md): its film home and three pages opened directly start with 0 errors, say
+// noindex, claim their own address and link nowhere outside /old/ but the mini games; from /old/ the menu opens each
+// page and the logo brings the film home back, all in the page and under /old/, and back and forward stay there.
+// --all adds every old address too.
 // For each page (the home, film pages, an old address, a scene's page, the mini games, a game, the admin):
 // every request the page makes (none may fail), console errors, whether the home, the film site or the game really
 // started, and a screenshot. On the home (src/home/): every fish of the instrument (#dial) takes the page to its place,
@@ -41,13 +45,19 @@ const PAGES = [
   { path: '/minigames/', kind: 'game' },
   { path: '/minigames/inkMaze/', kind: 'game' },
   { path: '/admin/', kind: 'admin' },
+  // the old site (docs/OLD-SITE.md): its film home, and three of its pages opened directly
+  { path: '/old/', kind: 'film', old: true },
+  { path: '/old/ourTeam/', kind: 'film', old: true },
+  { path: '/old/contact/', kind: 'film', old: true },
+  { path: '/old/film/poker/', kind: 'film', old: true },
 ]
 if (flag('--all') || String(opt('--only', '')).split(',').some((u) => u && !PAGES.some((x) => x.path === u))) {
   for (const p of ROUTES.film) if (!PAGES.some((x) => x.path === `/${p.path}/`)) PAGES.push({ path: `/${p.path}/`, kind: 'film' })
   for (const g of Object.values(ROUTES.games)) if (!PAGES.some((x) => x.path === `/${g}/`)) PAGES.push({ path: `/${g}/`, kind: 'game' })
 }
+if (flag('--all')) for (const p of [...ROUTES.film]) if (!PAGES.some((x) => x.path === `/old/${p.path}/`)) PAGES.push({ path: `/old/${p.path}/`, kind: 'film', old: true })
 // --only may name any address: one not listed above is a film page (a scene's page, /film/<slot>/)
-for (const u of String(opt('--only', '')).split(',').filter(Boolean)) if (!PAGES.some((x) => x.path === u)) PAGES.push({ path: u, kind: 'film' })
+for (const u of String(opt('--only', '')).split(',').filter(Boolean)) if (!PAGES.some((x) => x.path === u)) PAGES.push({ path: u, kind: 'film', old: u.startsWith('/old/') })
 const only = opt('--only', null)
 const pages = only ? PAGES.filter((p) => only.split(',').includes(p.path)) : PAGES
 fs.mkdirSync(OUT, { recursive: true })
@@ -86,6 +96,8 @@ async function visit(page, url, kind) {
     boot: document.documentElement.classList.contains('boot'),
     calm: document.documentElement.classList.contains('calm'),
     host: (document.querySelector('meta[name="cgs-host"]') || {}).content || null,
+    robots: (document.querySelector('meta[name="robots"]') || {}).content || null,
+    canonical: (document.querySelector('link[rel="canonical"]') || {}).href || null,
     canvases: document.querySelectorAll('canvas').length,
     film: window.__cgsFilm || null,
     route: window.__site && window.__site.router ? window.__site.router.current : null,
@@ -168,6 +180,55 @@ for (const p of pages) {
     if (r.state.film || r.state.host) fail(`${p.path}: the home carries the film site (host meta or window.__cgsFilm)`)
     if (await page.evaluate(() => document.querySelectorAll('video').length)) fail(`${p.path}: the home has a <video>`)
     if (r.started) for (const b of await homeWorks(page)) fail(`${p.path} (Chromium): ${b}`)
+  }
+  if (p.kind === 'film') {
+    // the old site's pages are noindex, claim their own address, and run the film under /old/; the root's are not
+    const st = r.state
+    if (p.old) {
+      if (st.robots !== 'noindex') fail(`${p.path}: no <meta name="robots" content="noindex">`)
+      if (!st.canonical || !new URL(st.canonical).pathname.startsWith('/old/')) fail(`${p.path}: its canonical ${st.canonical} is not under /old/`)
+      if (!st.film || st.film.base !== '/old/') fail(`${p.path}: the film did not start with the base /old/ (${JSON.stringify(st.film)})`)
+      const out = r.state.links.filter((h) => h.startsWith('/') && !/^\/(old|minigames|film)\//.test(h))
+      if (out.length) fail(`${p.path}: links that leave /old/: ${[...new Set(out)].slice(0, 8).join(' ')}`)
+    } else if (st.robots && /noindex/.test(st.robots)) fail(`${p.path}: a page of the site says noindex`)
+    else if (st.film && st.film.base !== '/') fail(`${p.path}: the film started with the base ${st.film.base}`)
+  }
+  if (p.path === '/old/' && r.started) {
+    // inside the old site: the menu reaches each page and the logo returns to /old/, all in the page (no reload, never
+    // leaving /old/); back and forward stay inside too
+    await page.evaluate(() => { window.__stay = 1 })
+    const items = await page.evaluate(() => [...document.querySelectorAll('[data-chrome] a.mn-item, [data-chrome] a.mn-join')].map((a) => a.getAttribute('href')))
+    if (items.length < 5) fail(`/old/: the menu has ${items.length} page links`)
+    const seen = []
+    const pageErrors = []
+    const onErr = (e) => pageErrors.push(String(e.message || e).slice(0, 200))
+    page.on('pageerror', onErr)
+    for (const h of [...new Set(items)]) {
+      if (!h.startsWith('/old/')) { fail(`/old/: the menu links to ${h}, outside /old/`); continue }
+      // a real click; while the film's loading screen still covers the bar, the same click on the link itself
+      await page.locator(`[data-chrome] a[href="${h}"]`).first().click({ timeout: 5000 }).catch(() => page.evaluate((h) => document.querySelector(`[data-chrome] a[href="${h}"]`).click(), h))
+      const ok = await page.waitForFunction((h) => location.pathname === h && window.__stay === 1 && window.__site.router.current.name !== 'film', h, { timeout: 15000 }).then(() => true, () => false)
+      const at = await page.evaluate(() => ({ path: location.pathname, stay: window.__stay === 1, route: window.__site && window.__site.router.current }))
+      if (!ok) fail(`/old/: the menu's ${h} did not open its page inside the old site (${JSON.stringify(at)})`)
+      else seen.push(`${h} -> ${at.route.path}`)
+      const canon = await page.evaluate(() => document.querySelector('link[rel="canonical"]').href)
+      if (new URL(canon).pathname !== h) fail(`/old/: on ${h} the canonical says ${canon}`)
+      await page.waitForTimeout(1200)
+    }
+    await page.locator('[data-chrome] a.mn-brand').first().click({ timeout: 5000 }).catch(() => page.evaluate(() => document.querySelector('[data-chrome] a.mn-brand').click()))
+    const home = await page.waitForFunction(() => location.pathname === '/old/' && window.__stay === 1 && window.__site.router.current.name === 'film', null, { timeout: 15000 }).then(() => true, () => false)
+    if (!home) fail(`/old/: the logo did not bring the film home back at /old/ (${await page.evaluate(() => location.pathname)})`)
+    await page.waitForTimeout(1500)
+    await page.goBack({ timeout: 15000 }).catch(() => null)
+    const back = await page.waitForFunction((h) => location.pathname === h && window.__stay === 1, items[items.length - 1], { timeout: 10000 }).then(() => true, () => false)
+    if (!back) fail(`/old/: back did not return to ${items[items.length - 1]} inside the old site (${await page.evaluate(() => location.pathname)})`)
+    await page.waitForTimeout(1200)
+    await page.goForward({ timeout: 15000 }).catch(() => null)
+    const fwd = await page.waitForFunction(() => location.pathname === '/old/' && window.__stay === 1, null, { timeout: 10000 }).then(() => true, () => false)
+    if (!fwd) fail(`/old/: forward did not return to /old/ (${await page.evaluate(() => location.pathname)})`)
+    page.off('pageerror', onErr)
+    for (const e of pageErrors) fail(`/old/ (walking the menu): pageerror: ${e}`)
+    console.log(`  /old/ menu, in the page: ${seen.join(', ')}; logo -> /old/ ${home ? 'ok' : 'FAIL'}; back ${back ? 'ok' : 'FAIL'}; forward ${fwd ? 'ok' : 'FAIL'}`)
   }
   if (p.kind === 'film' && p.path === '/join/') {
     // going home from a film page: the router (logo, menu, "back to start") and a plain link both load the home itself

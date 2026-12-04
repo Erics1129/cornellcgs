@@ -11,7 +11,8 @@
 //     pages of dist/, its anchors exist, no <video>, no local path, its words are in the HTML, the old-address forward;
 //     film-shell.html is the film page (the live host meta, the import map before any module, every modulepreload
 //     present); every page of src/film-routes.json has its index.html, the game pages are the game shell's, the film
-//     pages the film's, the root files are there.
+//     pages the film's, the root files are there; the old site (/old/, docs/OLD-SITE.md) has every film address under
+//     /old/, noindex, its own canonical, its router base, and is not in the sitemap.
 //  4. git: none of the other builders' files is staged or committed on this branch; public/film/, public/home/,
 //     src/film-shell/, src/home/ are committed (fast-deploy pushes HEAD to main: main must carry what it publishes);
 //     origin/main is an ancestor of HEAD (fast-deploy refuses otherwise: if not, how far behind and what a merge
@@ -258,6 +259,31 @@ else {
   if (wrong.length) fail(wrong.join('; '))
   if (!missing.length && !wrong.length) ok(`${need.length} pages: the mini games from the game shell, ${ROUTES.film.length} film addresses from the film page`)
   for (const f of ['404.html', 'robots.txt', 'sitemap.xml', 'CNAME', 'admin/index.html']) if (!fs.existsSync(path.join(DIST, f))) fail(`dist/${f} is missing`)
+  // the old site (docs/OLD-SITE.md): /old/ is the film home, every film address again under /old/, each the film page
+  // with the base /old/, noindex, its own canonical, the router sent to /old/router.js; none of it in the sitemap, and
+  // no page of the site itself says noindex or carries the base
+  const oldNeed = [['', '/'], ...ROUTES.film.map((p) => [p.path, p.route])]
+  const oldBad = []
+  for (const [slug, route] of oldNeed) {
+    const at = '/old/' + (slug ? slug + '/' : '')
+    const f = path.join(DIST, at, 'index.html')
+    if (!fs.existsSync(f)) { oldBad.push(`${at} is missing`); continue }
+    const s = fs.readFileSync(f, 'utf8')
+    if (!s.includes('<!--film:body-->')) oldBad.push(`${at} is not the film page`)
+    if (!/<meta name="robots" content="noindex"/.test(s)) oldBad.push(`${at} lacks noindex`)
+    if (!s.includes(`<link rel="canonical" href="https://cornellcgs.org${at}" />`)) oldBad.push(`${at}: its canonical is not its own address`)
+    if (!s.includes('window.__cgsBase="/old/"') || !s.includes(`window.__cgsRoute=${JSON.stringify(route)}`)) oldBad.push(`${at}: not told its base /old/ and route ${route}`)
+    const im = /<script type="importmap">([\s\S]*?)<\/script>/.exec(s)
+    const to = im && JSON.parse(im[1]).imports['/film/site/router.js']
+    if (!to || to.replace(/\?v=[a-f0-9]+$/, '') !== '/old/router.js') oldBad.push(`${at}: the import map sends the router to ${to}`)
+  }
+  if (!fs.existsSync(path.join(DIST, 'old/router.js'))) oldBad.push('dist/old/router.js (the old site\'s router) is missing')
+  const sitemap = fs.existsSync(path.join(DIST, 'sitemap.xml')) ? fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8') : ''
+  if (/cornellcgs\.org\/old\//.test(sitemap)) oldBad.push('sitemap.xml lists /old/ addresses')
+  const rootLeak = [['index.html'], ...ROUTES.film.map((p) => [p.path + '/index.html'])].map(([f]) => f).filter((f) => { const p = path.join(DIST, f); if (!fs.existsSync(p)) return false; const t = fs.readFileSync(p, 'utf8'); return /<meta name="robots" content="noindex"/.test(t) || t.includes('__cgsBase') })
+  if (rootLeak.length) oldBad.push(`pages of the site itself say noindex or carry the old base: ${rootLeak.join(', ')}`)
+  if (oldBad.length) fail(`the old site: ${oldBad.join('; ')}`)
+  else ok(`the old site: /old/ and ${oldNeed.length - 1} addresses under it are the film page with the base /old/, noindex, their own canonical; not in the sitemap`)
   for (const [f, re] of [['dist/assets game-main', /^game-main-.*\.js$/], ['dist/assets global', /^global-.*\.js$/]]) {
     const hit = fs.readdirSync(path.join(DIST, 'assets')).find((x) => re.test(x))
     if (!hit) { fail(`${f}-*.js is missing`); continue }
@@ -276,10 +302,10 @@ try {
   const badStaged = staged.filter((f) => under(f, [...STRICT, ...WIP]))
   if (badStaged.length) fail(`other builders' files are staged: ${badStaged.join(', ')} (unstage them: git restore --staged <file>)`)
   else ok(`nothing of the other builders' work is staged${staged.length ? ` (${staged.length} file(s) staged)` : ''}`)
-  const dirty = git('status', '--porcelain', '--', 'public/film', 'src/film-shell', 'public/home', 'src/home').split('\n').filter(Boolean)
+  const dirty = git('status', '--porcelain', '--', 'public/film', 'src/film-shell', 'public/home', 'src/home', 'public/old').split('\n').filter(Boolean)
   const tracked = git('ls-files', '--', 'public/film').split('\n').filter(Boolean).length
-  if (dirty.length || !tracked || !git('ls-files', '--', 'src/home/index.html')) fail(`public/film/, src/film-shell/, public/home/ and src/home/ must be committed before deploying (fast-deploy pushes HEAD to main): ${tracked ? dirty.length + ' path(s) not committed' : 'not in git at all'}; git add public/film src/film-shell public/home src/home && git commit`)
-  else ok(`public/film/ (${tracked} files), src/film-shell/, public/home/ and src/home/ are committed and clean`)
+  if (dirty.length || !tracked || !git('ls-files', '--', 'src/home/index.html') || !git('ls-files', '--', 'public/old/router.js')) fail(`public/film/, src/film-shell/, public/home/, src/home/ and public/old/ must be committed before deploying (fast-deploy pushes HEAD to main): ${tracked ? dirty.length + ' path(s) not committed' : 'not in git at all'}; git add public/film src/film-shell public/home src/home public/old && git commit`)
+  else ok(`public/film/ (${tracked} files), src/film-shell/, public/home/, src/home/ and public/old/ are committed and clean`)
   if (!flag('--no-fetch')) {
     // as fast-deploy.sh does: this Mac's default git has no https helper, the Command Line Tools' one does
     const CLT = '/Library/Developer/CommandLineTools/usr/libexec/git-core'

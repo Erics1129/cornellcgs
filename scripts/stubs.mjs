@@ -175,13 +175,18 @@ const metaFor = (route) => {
   if (route.startsWith('/film/') && META.film) return META.film[route.slice(6)] || null
   return null
 }
-function filmPage({ id, path, route }) {
+// The old site (docs/OLD-SITE.md): the whole film site again under /old/, the film as its home, for the owner's friend
+// to keep developing. Its pages are the same film page with window.__cgsBase="/old/" (src/film-site.ts and the router
+// keep every address under /old/; the import map sends the film's router to public/old/router.js, which gives it that
+// base), noindex, and a canonical of their own address (never the root's). The film's files stay in /film/, shared.
+const OLD = 'old'
+function filmPage({ id, path, route }, base = '') {
   const m = metaFor(route)
   const old = PAGES[id]
   const title = (m && m.title) || (old && old.title) || null
   const desc = (m && m.description) || (old && old.desc) || null
   // a scene's page (/film/<slot>/) is a view of the home page: its canonical is /
-  const canonical = (m && m.canonical) || (route.startsWith('/film/') ? `${ORIGIN}/` : `${ORIGIN}/${ROUTES.canonical[route] || path}/`)
+  const canonical = base ? `${ORIGIN}/${[base, path].filter(Boolean).join('/')}/` : (m && m.canonical) || (route.startsWith('/film/') ? `${ORIGIN}/` : `${ORIGIN}/${ROUTES.canonical[route] || path}/`)
   const image = absolute(m && (m.image || m.file))
   let html = filmBase
   if (title) {
@@ -201,9 +206,19 @@ function filmPage({ id, path, route }) {
     html = setMeta(html, 'name', 'twitter:image', image)
     if (m && m.imageAlt) { html = setMeta(html, 'property', 'og:image:alt', m.imageAlt); html = setMeta(html, 'name', 'twitter:image:alt', m.imageAlt) }
   }
-  html = html.replace('</head>', `<script>window.__cgsRoute=${JSON.stringify(route)};window.__cgsPage=${JSON.stringify(id)}</script>\n</head>`)
-  write(path, html)
-  console.log(`stub: /${path}/ (film ${route}${m ? '' : ', words from this script'})`)
+  if (base) {
+    html = setMeta(html, 'name', 'robots', 'noindex')
+    const im = /<script type="importmap">([\s\S]*?)<\/script>/.exec(html)
+    if (!im) throw new Error('the film page has no import map: the old site cannot give its router a base')
+    const map = JSON.parse(im[1])
+    map.imports = { ...map.imports, '/film/site/router.js': `/${base}/router.js` }
+    html = html.replace(im[0], () => `<script type="importmap">${JSON.stringify(map)}</script>`)
+  }
+  const at = base ? `window.__cgsBase=${JSON.stringify('/' + base + '/')};` : ''
+  html = html.replace('</head>', `<script>${at}window.__cgsRoute=${JSON.stringify(route)};window.__cgsPage=${JSON.stringify(id)}</script>\n</head>`)
+  const out = [base, path].filter(Boolean).join('/')
+  write(out, html)
+  console.log(`stub: /${out}${out ? '/' : ''} (film ${route}${base ? ', the old site' : ''}${m ? '' : ', words from this script'})`)
 }
 const pages = [...ROUTES.film]
 // every address meta.json names for a route keeps working too (but /minigames/ stays the mini games' page)
@@ -228,6 +243,8 @@ for (const p of pages) {
   const slug = p.path
   if (PAGES[p.id] && slug !== p.id && SLUGS[p.id]) redirect(p.id, slug, PAGES[p.id].title)
 }
+// the old site: its home (the film) and every film page again under /old/
+for (const p of [{ id: 'home', path: '', route: '/' }, ...pages]) filmPage(p, OLD)
 
 // ---------------------------------------------------------------------------------------------- root files
 for (const f of ['404.html', 'robots.txt', 'sitemap.xml']) {

@@ -25,7 +25,8 @@ for (const p of pages) {
   if (!m || !s.includes('/film/vendor/')) continue
   const map = JSON.parse(m[1]); map.imports = map.imports || {}
   for (const k of Object.keys(map.imports)) { const v = map.imports[k]; if (typeof v === 'string' && /\.js$/.test(v)) map.imports[k] = v + '?v=' + V }
-  Object.assign(map.imports, extra)
+  // a page's own entry stays (the old site sends the film's router to /old/router.js, scripts/stubs.mjs)
+  for (const [k, u] of Object.entries(extra)) if (!(k in map.imports)) map.imports[k] = u
   s = s.replace(m[0], '<script>window.__filmV=' + JSON.stringify(V) + '</script><script type="importmap">' + JSON.stringify(map) + '</script>')
   s = s.replace(/(<link rel="modulepreload"[^>]*href="\/film\/[^"?]+\.js)"/g, '$1?v=' + V + '"')
   s = s.replace(/(<link[^>]*rel="stylesheet"[^>]*href="\/film\/[^"?]+\.css)"/g, '$1?v=' + V + '"').replace(/(<link[^>]*href="\/film\/[^"?]+\.css)"([^>]*rel="stylesheet")/g, '$1?v=' + V + '"$2')
